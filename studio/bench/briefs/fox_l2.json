@@ -1,0 +1,44 @@
+{
+ "prompt": "a fox standing on all four legs wearing a red scarf, three-quarter view, full body, bushy tail; 16 colours",
+ "size": 48,
+ "body": "quadruped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "run",
+   "template": "run",
+   "fps": 12
+  },
+  {
+   "name": "dig",
+   "unusual": true,
+   "prompt": "Sniff the ground, then dig",
+   "fps": 10
+  },
+  {
+   "name": "shake",
+   "unusual": true,
+   "prompt": "Shake off water",
+   "fps": 10
+  }
+ ]
+}

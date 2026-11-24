@@ -1,0 +1,44 @@
+{
+ "prompt": "a fox standing on all four legs wearing a scarf, a small backpack and a bell on a collar, three-quarter view, full body, bushy tail; 24 colours",
+ "size": 64,
+ "body": "quadruped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "run",
+   "template": "run",
+   "fps": 12
+  },
+  {
+   "name": "shake",
+   "unusual": true,
+   "prompt": "Shake off water",
+   "fps": 10
+  },
+  {
+   "name": "tail",
+   "unusual": true,
+   "prompt": "Chase its own tail",
+   "fps": 10
+  }
+ ]
+}

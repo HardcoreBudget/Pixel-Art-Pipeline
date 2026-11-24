@@ -1,0 +1,44 @@
+{
+ "prompt": "a young adventurer holding a short sword, wearing a hooded cape, a satchel, a belt pouch and leather gloves, full body, standing, facing the viewer; 24 colours",
+ "size": 64,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "idle",
+   "template": "idle",
+   "fps": 6
+  },
+  {
+   "name": "spinkick",
+   "unusual": true,
+   "prompt": "Jump spin kick",
+   "fps": 10
+  },
+  {
+   "name": "trip",
+   "unusual": true,
+   "prompt": "Trip over, then get back up",
+   "fps": 10
+  }
+ ]
+}

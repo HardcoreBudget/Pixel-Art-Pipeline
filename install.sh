@@ -48,7 +48,7 @@ MODELS=(
   "loras|k2-pixel64.safetensors|https://huggingface.co/e-n-v-y/Krea-2-Pixel-Art/resolve/main/k2-pixel64.safetensors|53f1033700a866eaf6f56026cc352e26cd7d0563d4b32957dbbd3765b60d47bf"
   "loras|k2-pixel128.safetensors|https://huggingface.co/e-n-v-y/Krea-2-Pixel-Art/resolve/main/k2-pixel128.safetensors|005cfe8e6ba05cbee90cf68ac9feb6f1f769d29a62a78c2eebcaa81955fb2a08"
 )
-SKILLS=(pixel-scene pixel-rig-keyframes)
+SKILLS=(pixel-studio pixel-scene pixel-rig-keyframes)
 
 DRY=0 YES=0 DO_SKILLS=1 DO_MODELS=1
 for arg in "$@"; do

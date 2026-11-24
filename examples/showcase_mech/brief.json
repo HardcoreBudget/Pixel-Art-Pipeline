@@ -1,0 +1,117 @@
+{
+ "prompt": "a clockwork robot with a large brass gear on its chest, two arms and two legs, full body, standing, facing the viewer; 16 colours",
+ "size": 48,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "prompt": "Idle: gears on the chest turn, a slight hum bob",
+   "fps": 8
+  },
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "run",
+   "template": "run",
+   "fps": 12
+  },
+  {
+   "name": "jump",
+   "prompt": "Jump: crouch, spring up with arms raised, land heavily with a knee bend",
+   "fps": 12
+  },
+  {
+   "name": "punch",
+   "prompt": "Punch: wind up the right arm, piston punch forward, recoil back",
+   "fps": 12
+  },
+  {
+   "name": "hurt",
+   "prompt": "Hurt: knocked back, sparks fly from the chest, wobble and recover",
+   "fps": 12
+  },
+  {
+   "name": "wave",
+   "prompt": "Wave: raise one arm and wave hello with a jerky mechanical wrist",
+   "fps": 10
+  },
+  {
+   "name": "powerdown",
+   "unusual": true,
+   "prompt": "Power down: the eyes dim, the head drops, arms go limp, slumps forward",
+   "fps": 8
+  },
+  {
+   "name": "powerup",
+   "unusual": true,
+   "prompt": "Power up from slumped: a jolt, eyes flicker on, straightens up joint by joint",
+   "fps": 10
+  },
+  {
+   "name": "overheat",
+   "unusual": true,
+   "prompt": "Overheat: shake, vent steam, a panel pops off and falls",
+   "fps": 10
+  },
+  {
+   "name": "foldbox",
+   "unusual": true,
+   "prompt": "Fold into a box: limbs tuck in, the head retracts, ends as a neat cube",
+   "fps": 10
+  },
+  {
+   "name": "breakapart",
+   "unusual": true,
+   "prompt": "Break apart: bolts pop, the limbs, head and chest gear fall off and scatter on the ground in a pile",
+   "fps": 12
+  },
+  {
+   "name": "reassemble",
+   "unusual": true,
+   "prompt": "Reassemble: the scattered parts from break apart fly back together and it stands up",
+   "fps": 12
+  },
+  {
+   "name": "glitch",
+   "unusual": true,
+   "prompt": "Glitch: the body jitters sideways in slices, colours flicker, then snaps back to normal",
+   "fps": 12
+  },
+  {
+   "name": "dance",
+   "prompt": "Dance: a stiff robot dance, arms in right angles, head ticking side to side",
+   "fps": 10
+  }
+ ],
+ "review": {
+  "skeleton": "judge",
+  "segment": "judge",
+  "cels": "judge",
+  "assembly": "judge"
+ },
+ "extras": [
+  {
+   "name": "gear",
+   "parent": "torso",
+   "kind": "rigid"
+  }
+ ]
+}

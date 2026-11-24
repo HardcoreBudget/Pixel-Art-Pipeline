@@ -1,0 +1,6 @@
+{"ops": [
+  {"open": "Assets/Characters/Mira/Mira.pas"},
+  {"query": "pas.read.document"},
+  {"query": "pas.render.frame", "args": {"frame": 0, "scale": 4, "out": "StudioRenders/smoke_f0.png", "overwrite": true}},
+  {"query": "pas.read.poses"}
+]}

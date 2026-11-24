@@ -1,0 +1,44 @@
+{
+ "prompt": "a small drake standing on its two hind legs, wings half spread, plain green scales, no accessories, full body, facing the viewer; 8 colours",
+ "size": 24,
+ "body": "winged",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "fly",
+   "template": "fly",
+   "fps": 10
+  },
+  {
+   "name": "idle",
+   "template": "idle",
+   "fps": 6
+  },
+  {
+   "name": "snatch",
+   "unusual": true,
+   "prompt": "Swoop down and snatch something off the ground",
+   "fps": 10
+  },
+  {
+   "name": "roll",
+   "unusual": true,
+   "prompt": "Fold wings and roll",
+   "fps": 10
+  }
+ ]
+}

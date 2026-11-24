@@ -1,0 +1,44 @@
+{
+ "prompt": "an ornate treasure chest with iron bands, a padlock, gold corner pieces and a carved lid, closed, three-quarter view, whole object; 24 colours",
+ "size": 64,
+ "body": "object",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "shimmer",
+   "prompt": "Idle with a shimmer of light",
+   "fps": 8
+  },
+  {
+   "name": "open",
+   "prompt": "Open the lid",
+   "fps": 10
+  },
+  {
+   "name": "breakgold",
+   "unusual": true,
+   "prompt": "Open and show a yellow flash, then break into pieces dropping gold",
+   "fps": 10
+  },
+  {
+   "name": "chomp",
+   "unusual": true,
+   "prompt": "Chomp like a mimic",
+   "fps": 10
+  }
+ ]
+}

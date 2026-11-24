@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pixel Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<header class="hud">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span>PIXEL STUDIO</span></div>
+  <h1 id="name">…</h1>
+  <div class="xp" title="Accepted fixes">
+    <span class="xp-label">FIXES</span>
+    <div class="xp-bar" role="progressbar" aria-label="Accepted fixes" aria-valuemin="0" id="xpbar"><i id="xpfill"></i></div>
+    <span id="xptext">0/0</span>
+  </div>
+  <div class="chips" id="counts"></div>
+  <span id="studio" class="link ok"><i></i><span>STUDIO ONLINE</span></span>
+</header>
+<nav class="map" id="map" aria-label="Stages"></nav>
+<main>
+  <section class="panel stage">
+    <div class="panel-title"><span>CANVAS</span><nav id="dirs" aria-label="Directions"></nav></div>
+    <div id="view"><canvas id="canvas"></canvas><div id="pop" aria-live="polite"></div></div>
+    <div id="stagebar" class="stagebar"></div>
+    <div id="celgrid" class="celgrid" hidden></div>
+    <div id="threed" class="threed" hidden>
+      <canvas id="c3d" width="220" height="220" aria-label="Solved skeleton, turnable"></canvas>
+      <label class="silk">YAW <input id="yaw" type="range" min="-180" max="180" value="0"></label>
+    </div>
+    <div class="timeline">
+      <button id="prev" class="pbtn" aria-label="Previous frame">◀</button>
+      <input id="frame" type="range" min="0" value="0" aria-label="Frame">
+      <button id="next" class="pbtn" aria-label="Next frame">▶</button>
+      <span class="fnum">FRAME <b id="fnum">0</b></span>
+    </div>
+    <div class="toggles" role="group" aria-label="Overlays">
+      <label class="tog"><input type="checkbox" id="t-parts"><span>PARTS</span></label>
+      <label class="tog"><input type="checkbox" id="t-bones"><span>BONES</span></label>
+      <label class="tog"><input type="checkbox" id="t-comments" checked><span>NOTES</span></label>
+      <label class="tog"><input type="checkbox" id="t-checker"><span>CHECKER</span></label>
+    </div>
+    <ul id="layers" class="layers"></ul>
+  </section>
+  <aside>
+    <section class="panel">
+      <div class="panel-title"><span>NEW NOTES</span></div>
+      <p class="hint">Drag on the sprite to mark an area. Every drag adds a marker; give each its own note. × drops one, Esc drops all.</p>
+      <ol id="pending"></ol>
+      <button id="send" class="pbtn go" disabled>SEND NOTES ▶</button>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>TELL THE AGENT</span></div>
+      <label class="hint" for="msg">Anything not tied to an area: a new idea, a change of plan, a question.</label>
+      <textarea id="msg" rows="3" placeholder="e.g. Give her a cape. Make the jump higher. (Enter sends, Shift+Enter new line)"></textarea>
+      <button id="msgsend" class="pbtn go" disabled>SEND ▶</button>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>QUEST LOG</span></div>
+      <ul id="threads"></ul>
+    </section>
+  </aside>
+</main>
+<script src="/static/app.js"></script>

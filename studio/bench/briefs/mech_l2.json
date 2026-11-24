@@ -1,0 +1,44 @@
+{
+ "prompt": "a clockwork robot with a large brass gear on its chest, two arms and two legs, full body, standing, facing the viewer; 16 colours",
+ "size": 48,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "prompt": "Idle with its gears turning",
+   "fps": 8
+  },
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "overheat",
+   "unusual": true,
+   "prompt": "Overheat: shake, vent steam, a panel pops off",
+   "fps": 10
+  },
+  {
+   "name": "foldbox",
+   "unusual": true,
+   "prompt": "Fold into a box",
+   "fps": 10
+  }
+ ]
+}

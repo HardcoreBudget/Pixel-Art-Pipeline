@@ -1,0 +1,44 @@
+{
+ "prompt": "a young adventurer in a tunic and boots holding a short sword in the right hand, full body, standing, facing the viewer; 16 colours",
+ "size": 48,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "idle",
+   "template": "idle",
+   "fps": 6
+  },
+  {
+   "name": "pocket",
+   "unusual": true,
+   "prompt": "Grab something from your back pocket",
+   "fps": 10
+  },
+  {
+   "name": "spinkick",
+   "unusual": true,
+   "prompt": "Jump spin kick",
+   "fps": 10
+  }
+ ]
+}

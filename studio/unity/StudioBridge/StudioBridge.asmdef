@@ -1,0 +1,6 @@
+{
+  "name": "StudioBridge",
+  "includePlatforms": ["Editor"],
+  "references": [],
+  "autoReferenced": false
+}

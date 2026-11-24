@@ -1,0 +1,91 @@
+{
+ "pocket": [
+  "reaches an arm behind the hip",
+  "pulls a small item out",
+  "brings it up in front",
+  "looks at it"
+ ],
+ "spinkick": [
+  "crouches",
+  "leaves the ground",
+  "body turns round in the air",
+  "one leg kicks out",
+  "lands"
+ ],
+ "trip": [
+  "foot catches",
+  "falls forward",
+  "lies or kneels on the ground",
+  "pushes up",
+  "stands again"
+ ],
+ "snatch": [
+  "dives down",
+  "reaches the ground with feet or jaws",
+  "grabs an item",
+  "climbs away holding it"
+ ],
+ "firecough": [
+  "rears back or inhales",
+  "fire comes out of the mouth",
+  "fire stops",
+  "coughs",
+  "smoke puffs"
+ ],
+ "roll": [
+  "wings fold against the body",
+  "body turns over",
+  "turns all the way round",
+  "wings open again"
+ ],
+ "dig": [
+  "nose down to the ground",
+  "sniffs (head bobs)",
+  "front paws scratch the ground",
+  "dirt flies"
+ ],
+ "shake": [
+  "stands still, braced",
+  "shake starts at the head",
+  "body twists side to side",
+  "drops fly off",
+  "settles"
+ ],
+ "tail": [
+  "looks back at its tail",
+  "turns after it",
+  "goes round at least once",
+  "stops or catches it"
+ ],
+ "breakgold": [
+  "lid opens",
+  "yellow flash",
+  "chest breaks into pieces",
+  "pieces fall apart",
+  "gold coins drop"
+ ],
+ "chomp": [
+  "lid opens wide like a mouth",
+  "snaps shut",
+  "opens and shuts again (repeat)",
+  "teeth or tongue show"
+ ],
+ "overheat": [
+  "shakes",
+  "steam vents out",
+  "a panel pops off and falls",
+  "keeps or stops shaking"
+ ],
+ "foldbox": [
+  "limbs pull in",
+  "body parts fold",
+  "ends as a box shape",
+  "holds the box shape"
+ ],
+ "volley": [
+  "arm or cannon aims",
+  "several shots fire one after another",
+  "body jolts back with each shot",
+  "settles"
+ ]
+}

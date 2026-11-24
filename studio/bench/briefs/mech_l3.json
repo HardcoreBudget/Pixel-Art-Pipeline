@@ -1,0 +1,44 @@
+{
+ "prompt": "a clockwork robot with brass gears on its chest, a chimney vent on its back, a bolted side panel and a cannon on one arm, full body, standing, facing the viewer; 24 colours",
+ "size": 64,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "prompt": "Idle with its gears turning",
+   "fps": 8
+  },
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "foldbox",
+   "unusual": true,
+   "prompt": "Fold into a box",
+   "fps": 10
+  },
+  {
+   "name": "volley",
+   "unusual": true,
+   "prompt": "Fire a volley and recoil",
+   "fps": 10
+  }
+ ]
+}

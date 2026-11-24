@@ -1,0 +1,44 @@
+{
+ "prompt": "a drake standing on its two hind legs, wings half spread, bronze scales with brown wing membranes and a gold collar, full body, facing the viewer; 16 colours",
+ "size": 48,
+ "body": "winged",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "fly",
+   "template": "fly",
+   "fps": 10
+  },
+  {
+   "name": "idle",
+   "template": "idle",
+   "fps": 6
+  },
+  {
+   "name": "snatch",
+   "unusual": true,
+   "prompt": "Swoop down and snatch something off the ground",
+   "fps": 10
+  },
+  {
+   "name": "firecough",
+   "unusual": true,
+   "prompt": "Breathe fire, then cough smoke",
+   "fps": 10
+  }
+ ]
+}

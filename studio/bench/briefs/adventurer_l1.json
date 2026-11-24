@@ -1,0 +1,44 @@
+{
+ "prompt": "a young adventurer in a simple tunic and boots, no accessories, clean silhouette, full body, standing, facing the viewer, arms at the sides; 8 colours",
+ "size": 24,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "idle",
+   "template": "idle",
+   "fps": 6
+  },
+  {
+   "name": "pocket",
+   "unusual": true,
+   "prompt": "Grab something from your back pocket",
+   "fps": 10
+  },
+  {
+   "name": "trip",
+   "unusual": true,
+   "prompt": "Trip over, then get back up",
+   "fps": 10
+  }
+ ]
+}

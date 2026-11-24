@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Studio Platform &amp; Showcase_mech</title>
+<meta name="description" content="The local Pixel Studio platform and the pixel-studio skill: stage-by-stage character rigging, segmentation, angle cels, motions, and judge review inside Pixel Art Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d0c12; --surface: #16151d; --raise: #1d1c26; --ink: #f2efe6; --muted: #a9a5b6; --line: #2d2b39;
+  --accent: #ffd84a; --accent-text: #ffd84a; --on-accent: #0d0c12; --code-bg: #1d1c26;
+  --display: "Silkscreen", "Courier New", ui-monospace, monospace;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+main { max-width: 1080px; margin: 0 auto; padding: 36px 16px 72px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); color: var(--accent); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; color: var(--accent); }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--accent-text); }
+.muted { color: var(--muted); }
+.eyebrow { font: 700 0.72rem/1.4 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stack { display: grid; gap: 14px; }
+.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; max-width: 100%; height: auto; }
+code { font: 0.86em/1.4 var(--mono); background: var(--code-bg); border: 1px solid var(--line); padding: 0 4px; border-radius: 3px; }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font: 0.82rem/1.55 var(--mono); }
+pre code { background: none; border: 0; padding: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 0.82rem/1.4 var(--mono); color: var(--muted); }
+.facts b { color: var(--accent); font-weight: 600; }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.card img { width: 100%; border-radius: 4px; border: 1px solid var(--line); background: #b4b9c8; }
+.anim-block { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 12px; }
+.anim-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.anim-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.angle-box { background: var(--raise); border: 1px solid var(--line); border-radius: 4px; padding: 6px; display: grid; gap: 4px; justify-items: center; }
+.angle-box span { font: 500 0.74rem/1.2 var(--mono); color: var(--muted); }
+.angle-box img { width: 100%; max-width: 112px; background: #b4b9c8; border-radius: 3px; }
+@media (max-width: 780px) {
+  .anim-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .anim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="../assets/site-tabs.css">
+</head>
+<body>
+<a class="site-skip" href="#content">Skip to content</a>
+<nav class="site-tabs" aria-label="Site">
+  <ul>
+    <li><a href="../index.html">Pipeline</a></li>
+    <li><a href="../studio/index.html" aria-current="page">Pixel Studio</a></li>
+    <li><a href="../pan-demonium/index.html">Pan-Demonium</a></li>
+    <li><a href="../pixel-art-studio/index.html">Pixel Art Studio</a></li>
+    <li><a href="../office-chase/index.html">Office Chase</a></li>
+    <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
+    <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+  <header class="stack">
+    <span class="eyebrow">Served Platform &middot; Implementer + Judge Loop &middot; 8 Directions &times; 15 Animations</span>
+    <h1>Pixel Studio</h1>
+    <p>The <strong>Pixel Studio</strong> platform (<code>studio/</code>) and the <strong><code>pixel-studio</code></strong>
+      skill (<code>skills/pixel-studio/</code>) pair a local web server and a headless Unity Editor running Pixel Art
+      Studio so a human or a pair of agents (an <strong>Implementer</strong> and a <strong>Judge</strong> using
+      <code>--as judge</code>) can build and review a multi-direction pixel-art character stage by stage directly inside
+      <code>.pas</code> documents.</p>
+    <div class="facts">
+      <span><b>48 px</b> clockwork robot (<code>Showcase_mech</code>)</span>
+      <span><b>8</b> directions (<code>S, SE, E, NE, N, NW, W, SW</code>)</span>
+      <span><b>15</b> animations (<b>120</b> approved assemblies)</span>
+      <span><b>567</b> turned &amp; state cels</span>
+      <span><b>0</b> flagged joints (1.01 px max 3D solve error)</span>
+    </div>
+  </header>
+
+  <section class="stack">
+    <h2>Stage-by-Stage Pipeline (`Showcase_mech`)</h2>
+    <p class="muted">Every stage is driven through <code>python3 -m studio.desk</code> and inspected on the live web page or through evidence crops before the judge approves it and unlocks the next stage:</p>
+    <div class="stages">
+      <div class="card">
+        <img class="px" src="media/views_5dir.png" alt="5 source views of Showcase_mech: S, SE, E, NE, N">
+        <h3>1&ndash;2. Source Views</h3>
+        <p class="muted">Five 48 px source directions (<code>S, SE, E, NE, N</code>) in <code>examples/showcase_mech/views/</code>; <code>W, NW, SW</code> are mirrored from <code>E, NE, SE</code>.</p>
+      </div>
+      <div class="card">
+        <img class="px" src="media/S_skeleton.png" alt="S view 18-joint skeleton">
+        <h3>3. Skeleton (`S` &amp; `E`)</h3>
+        <p class="muted">18 joints (including <code>gear_pivot</code> and <code>gear_tip</code> for the chest gear extra) solved into a consistent 3D rig across all views with 0 flagged joints.</p>
+      </div>
+      <div class="card">
+        <img class="px" src="media/E_skeleton.png" alt="E view 18-joint skeleton">
+        <h3>3. Side View Joints</h3>
+        <p class="muted">Side and 3/4 views place joints directly on the pixel art rather than the template centre line so limbs and pivots align in height.</p>
+      </div>
+      <div class="card">
+        <img class="px" src="media/S_segment.png" alt="S view part segmentation">
+        <h3>4. Segment (`S` &amp; `E`)</h3>
+        <p class="muted">Every pixel is split and region-painted into clean layers (<code>head</code>, <code>torso</code>, <code>gear</code>, <code>upper_arm_l/r</code>, <code>forearm_l/r</code>, <code>thigh_l/r</code>, <code>shin_l/r</code>).</p>
+      </div>
+      <div class="card">
+        <img class="px" src="media/E_segment.png" alt="E view part segmentation">
+        <h3>4. Side Segmentation</h3>
+        <p class="muted">In side view, near limbs take the visible pixels while far limbs get darkened stand-ins; background gaps are painted to <code>none</code>.</p>
+      </div>
+      <div class="card">
+        <img class="px" src="media/S_cels.png" alt="S view turned and state cels grid">
+        <h3>5. Turned &amp; State Cels</h3>
+        <p class="muted">Hidden joint fills + RotSprite turns in <code>&lt;DIR&gt;_cels.pas</code>, with hand-drawn 4-phase gear teeth and custom state cels (<code>dim</code>, <code>open</code>, <code>cube1/2</code>, <code>glitch1/2</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Quick Start Commands</h2>
+    <pre><code># 1. Install StudioBridge into a Unity project containing Pixel Art Studio (default ./PAS-Studio)
+bash studio/setup_studio.sh ./PAS-Studio
+
+# 2. Create the character from its directional views and brief
+python3 -m studio.make_character Showcase_mech examples/showcase_mech/views --brief examples/showcase_mech/brief.json --mirror
+
+# 3. Start the headless Unity bridge + local studio server (prints STUDIO_PAGE http://127.0.0.1:8780)
+bash studio/start.sh ./PAS-Studio/Assets/Characters/Showcase_mech
+
+# 4. Implementer &amp; Judge workflow via studio.desk
+python3 -m studio.desk solve
+python3 -m studio.desk split S
+python3 -m studio.desk cels S
+python3 -m studio.desk assemble S idle
+python3 -m studio.desk approve assembly S/idle --evidence "$(python3 -m studio.desk evidence S idle | cut -d' ' -f1)" --as judge
+python3 -m studio.desk gate   # prints DONE when all stages, cels, mirrors, and quests pass</code></pre>
+  </section>
+
+  <section class="stack">
+    <h2>All 15 Animations Across All 8 Angles (`S, SE, E, NE, N, NW, W, SW`)</h2>
+    <p class="muted">Close-up 4&times; renders from every angle, combining bone-driven motion, state cels, detached part offsets (<code>move</code>), and frame-by-frame effect layers (<code>fx</code>):</p>
+    <div id="animList" class="stack"></div>
+  </section>
+
+  <footer>
+    <p>Part of the <a href="../index.html">Pixel-Art-Pipeline</a> repository &middot; Driven by <a href="https://assetstore.unity.com/packages/slug/415748">Pixel Art Studio for Unity</a>.</p>
+  </footer>
+</main>
+<script>
+const ANIMS = [
+  ["idle", "Chest gear turns via 4-phase drawn tooth cels, subtle mechanical hum bob"],
+  ["walk", "Steady clockwork stride with spinning chest gear and planted feet"],
+  ["run", "8-frame run cycle with visible shoulder pump and full hand visibility across all angles"],
+  ["jump", "Crouch, upward spring with raised arms, heavy landing with boot dust puffs on fx"],
+  ["punch", "Right arm winds up, fires a piston punch forward with kinetic impact burst & steam on fx"],
+  ["hurt", "Knocked backward with chest sparks flying outward on fx, wobble and recovery"],
+  ["wave", "Raises right arm and waves hello with a jerky mechanical wrist"],
+  ["dance", "Stiff clockwork robot dance with right-angle arms and head ticking side to side"],
+  ["powerdown", "Eyes dim (head|state:dim), head drops, arms go limp, slumps forward"],
+  ["powerup", "From slumped: a jolt, eyes flicker on (fx), straightens up joint by joint"],
+  ["overheat", "Shakes, vents rising steam (fx), boiler cavity opens (torso|state:open), brass panel pops off and falls"],
+  ["foldbox", "Limbs tuck in, head retracts, folds into a neat brass cube (torso|state:cube1 -> cube2)"],
+  ["breakapart", "Bolts pop (fx), limbs, head and chest gear detach (move) and scatter on the ground in a pile"],
+  ["reassemble", "Scattered parts and bolts fly back together with a magnetic flash (fx) and stand up"],
+  ["glitch", "Body slices jitter sideways (glitch1/glitch2 state cels + move), colours & scanlines flicker (fx), snaps back"]
+];
+const DIRS = ["S", "SE", "E", "NE", "N", "NW", "W", "SW"];
+const container = document.getElementById("animList");
+ANIMS.forEach(([name, desc]) => {
+  const block = document.createElement("div");
+  block.className = "anim-block";
+  const head = document.createElement("div");
+  head.className = "anim-head";
+  head.innerHTML = `<h3>${name}</h3><span class="muted">${desc}</span>`;
+  block.appendChild(head);
+  const grid = document.createElement("div");
+  grid.className = "anim-grid";
+  DIRS.forEach(d => {
+    const box = document.createElement("div");
+    box.className = "angle-box";
+    box.innerHTML = `<span>${d}</span><img class="px" loading="lazy" src="media/${d}_${name}.gif" alt="${name} ${d}">`;
+    grid.appendChild(box);
+  });
+  block.appendChild(grid);
+  container.appendChild(block);
+});
+</script>
+</body>
+</html>

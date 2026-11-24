@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAN-DEMONIUM</title>
+<meta name="description" content="An arcade HD-2D kitchen-tool boss brawler built with Pixel Art Studio for Unity for the Official Unity Game Jam 2026 (theme: Lucky Number).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #140e10; --deep: #1e1518; --panel: #2b1d21; --rule: #452e34;
+  --ink: #f6ead6; --muted: #c2ae9b; --gold: #ffb43a; --ember: #d8433a; --mint: #7fd18b;
+  --display: "Bungee", "JetBrains Mono", ui-monospace, monospace;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.6 var(--body); margin: 0; }
+main { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 32px 64px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 0.95; color: var(--gold); text-shadow: 3px 3px 0 var(--ember); }
+h2 { font-size: 1.7rem; line-height: 1.1; color: var(--ink); }
+h3 { font-size: 1.25rem; line-height: 1.1; color: var(--gold); }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--gold); }
+.muted { color: var(--muted); }
+.eyebrow { font: 600 0.72rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.stack { display: grid; gap: 14px; }
+img.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; max-width: 100%; height: auto; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 4px; text-decoration: none; font-weight: 700; border: 2px solid var(--gold); }
+.btn.primary { background: var(--ember); border-color: var(--ember); color: #fff; }
+.btn.ghost { color: var(--gold); }
+.btn:hover { filter: brightness(1.1); }
+.screen { background: #000; border: 3px solid var(--ink); box-shadow: 0 0 0 5px var(--ground), 0 0 0 8px var(--ember); max-width: 1024px; border-radius: 4px; overflow: hidden; }
+.screen video { display: block; width: 100%; height: auto; }
+.caption { font: 400 0.82rem/1.5 var(--mono); color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 0.82rem/1.4 var(--mono); color: var(--muted); }
+.facts b { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+.card { background: var(--deep); border: 1px solid var(--rule); padding: 14px; border-radius: 6px; display: grid; gap: 8px; align-content: start; }
+.card img { width: 100%; border-radius: 3px; border: 1px solid var(--rule); }
+.card b { font-family: var(--display); font-size: 0.95rem; color: var(--gold); }
+.card span { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; align-items: start; }
+footer { font: 400 0.78rem/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+</style>
+<link rel="stylesheet" href="../assets/site-tabs.css">
+</head>
+<body>
+<a class="site-skip" href="#content">Skip to content</a>
+<nav class="site-tabs" aria-label="Site">
+  <ul>
+    <li><a href="../index.html">Pipeline</a></li>
+    <li><a href="../studio/index.html">Pixel Studio</a></li>
+    <li><a href="../pan-demonium/index.html" aria-current="page">Pan-Demonium</a></li>
+    <li><a href="../pixel-art-studio/index.html">Pixel Art Studio</a></li>
+    <li><a href="../office-chase/index.html">Office Chase</a></li>
+    <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
+    <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+  <header class="stack">
+    <span class="eyebrow">Official Unity Game Jam 2026 &middot; HD-2D Boss Brawler &middot; Pixel Art Studio</span>
+    <h1>PAN-DEMONIUM</h1>
+    <p>Every night, when the broken wall clock strikes a lucky hour, the kitchen comes alive. You play as a kitchen tool
+      and fight your way through a messy HD-2D kitchen while a chef sets off disasters around you: fires on the stove,
+      spilled oil on the floor, a flooded sink, and a freezing draft. Every playable tool, boss, normal map, food
+      minion, effect, and UI icon was built as a <code>.pas</code> document with <strong>Pixel Art Studio</strong> in
+      Unity (URP).</p>
+    <div class="facts">
+      <span><b>9</b> playable kitchen-tool bosses</span>
+      <span><b>2</b> unlockable skins per tool</span>
+      <span><b>5&times;5</b> bingo card draft</span>
+      <span><b>9-key</b> microwave perk keypad</span>
+      <span><b>WebGL &middot; Windows &middot; Linux &middot; Android</b></span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="https://hardcore-budget.itch.io/pan-demonium">Play in Browser / Download on itch.io</a>
+      <a class="btn ghost" href="https://youtu.be/i9i3w96CdiM">Watch the Teaser on YouTube</a>
+      <a class="btn ghost" href="https://assetstore.unity.com/packages/slug/415748">Pixel Art Studio on the Unity Asset Store</a>
+    </div>
+  </header>
+
+  <section class="stack">
+    <div class="screen">
+      <video controls preload="metadata" playsinline poster="media/banner.png">
+        <source src="PAN-DEMONIUM-teaser-720p.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">The 39-second gameplay teaser trailer (60 fps): the lucky wall clock, kitchen hazards, bingo drafting, boss ultimates, and the Midnight Feast.</p>
+  </section>
+
+  <section class="stack">
+    <h2>Survive by Chance. Fight by Choice.</h2>
+    <div class="two">
+      <div class="card">
+        <h3>The Lucky Wall Clock</h3>
+        <p class="muted">Before every round the camera flies to the broken clock on the wall and spins to a random time
+          driven by your run seed. The <strong>minutes</strong> set your critical hit cadence (at 9:27, every 27th hit
+          deals 5&times;&ndash;20&times; damage), while the <strong>hour</strong> powers up the matching key on your
+          9-slot microwave perk keypad (10 and 11 o'clock trigger Overtime double shards; 12 o'clock rings the Dinner
+          Bell and activates every perk at once).</p>
+      </div>
+      <div class="card">
+        <h3>5&times;5 Bingo Draft &amp; Unlockable Bosses</h3>
+        <p class="muted">Defeat the round's boss before the oven timer rings to pick a sweet buff and a sour hazard card
+          for your 5&times;5 bingo sheet. Complete any row, column, or diagonal to cash out your batch, or push your
+          luck for a full 25-cup blackout. Every boss you defeat in the arena can be unlocked in the pantry and played
+          in future runs with its own three-hit combo, specials, and ultimate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Kitchen Chaos &amp; Boss Battles</h2>
+    <p class="muted">Real gameplay screenshots from the HD-2D kitchen counter, showing Pixel Art Studio's lit sprites, auto-generated normal maps, sprite shadows, and UI kit:</p>
+    <div class="gallery">
+      <div class="card">
+        <img src="media/01_burners_and_oil.png" loading="lazy" alt="Burners and spilled oil on the kitchen counter">
+        <b>Burners &amp; Oil</b>
+        <span>Fighting across the stove while the chef ignites the burners and spills oil across the counter.</span>
+      </div>
+      <div class="card">
+        <img src="media/02_the_lucky_clock.png" loading="lazy" alt="The broken wall clock spinning before a round">
+        <b>The Lucky Clock</b>
+        <span>The wall clock spins before each order: minutes set your lucky hit number, hours activate your microwave perk.</span>
+      </div>
+      <div class="card">
+        <img src="media/04_spatula_ultimate.png" loading="lazy" alt="Spatula unleashing its ultimate attack">
+        <b>Spatula Ultimate</b>
+        <span>Picking up a lucky clover charges your tool's ultimate attack to clear the counter.</span>
+      </div>
+      <div class="card">
+        <img src="media/05_kettle_pressure_blow.png" loading="lazy" alt="The Kettle boss unleashing its half-health ultimate">
+        <b>Kettle Pressure Blow</b>
+        <span>At half health, bosses shout their name, mark the floor with telegraph zones, and unleash their ultimate.</span>
+      </div>
+      <div class="card">
+        <img src="media/06_draft_the_bingo_sheet.png" loading="lazy" alt="Drafting sweet and sour cards into the 5x5 bingo sheet">
+        <b>Draft the Bingo Sheet</b>
+        <span>Between rounds, place a sweet buff and a sour modifier onto your 5&times;5 bingo tray.</span>
+      </div>
+      <div class="card">
+        <img src="media/07_choose_your_tool.png" loading="lazy" alt="Choosing a kitchen tool and skin in the pantry">
+        <b>Choose Your Tool</b>
+        <span>Unlock defeated bosses — Spatula, Whisk, Rolling Pin, Frying Pan, Kettle, Cleaver, Ladle, Pepper Mill, and Tongs — plus two skins each.</span>
+      </div>
+      <div class="card">
+        <img src="media/09_microwave_perks.png" loading="lazy" alt="Assigning perks to the 9-key microwave keypad">
+        <b>Microwave Perks</b>
+        <span>Load up to nine perks onto the microwave keypad slots 1–9 before starting the night.</span>
+      </div>
+      <div class="card">
+        <img src="media/10_three_bosses_at_the_feast.png" loading="lazy" alt="Three bosses fighting at once during the Midnight Feast">
+        <b>The Midnight Feast</b>
+        <span>Survive all twelve orders to reach midnight: three kitchen bosses at once in an endless showdown.</span>
+      </div>
+      <div class="card">
+        <img src="media/08_title.png" loading="lazy" alt="PAN-DEMONIUM title screen">
+        <b>Title Screen</b>
+        <span>Playable directly in the browser (WebGL) or downloadable for Windows, Linux, and Android on itch.io.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Play <a href="https://hardcore-budget.itch.io/pan-demonium">PAN-DEMONIUM on itch.io</a> &middot; Part of the <a href="../index.html">Pixel-Art-Pipeline</a> showcase &middot; Built with <a href="https://assetstore.unity.com/packages/slug/415748">Pixel Art Studio for Unity</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

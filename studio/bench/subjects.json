@@ -1,0 +1,77 @@
+[
+ {
+  "id": "adventurer_l1",
+  "body": "biped",
+  "prompt": "a young adventurer in a simple tunic and boots, no accessories, clean silhouette, full body, standing, facing the viewer, arms at the sides"
+ },
+ {
+  "id": "adventurer_l2",
+  "body": "biped",
+  "prompt": "a young adventurer in a tunic and boots holding a short sword in the right hand, full body, standing, facing the viewer"
+ },
+ {
+  "id": "adventurer_l3",
+  "body": "biped",
+  "prompt": "a young adventurer holding a short sword, wearing a hooded cape, a satchel, a belt pouch and leather gloves, full body, standing, facing the viewer"
+ },
+ {
+  "id": "drake_l1",
+  "body": "winged",
+  "prompt": "a small drake standing on its two hind legs, wings half spread, plain green scales, no accessories, full body, facing the viewer"
+ },
+ {
+  "id": "drake_l2",
+  "body": "winged",
+  "prompt": "a drake standing on its two hind legs, wings half spread, bronze scales with brown wing membranes and a gold collar, full body, facing the viewer"
+ },
+ {
+  "id": "drake_l3",
+  "body": "winged",
+  "prompt": "a drake standing on its two hind legs, wings half spread, blue scales, a gold collar, rings on its horns and a leather saddle with straps, full body, facing the viewer"
+ },
+ {
+  "id": "fox_l1",
+  "body": "quadruped",
+  "prompt": "a fox standing on all four legs, plain orange coat, no accessories, three-quarter view, full body, bushy tail"
+ },
+ {
+  "id": "fox_l2",
+  "body": "quadruped",
+  "prompt": "a fox standing on all four legs wearing a red scarf, three-quarter view, full body, bushy tail"
+ },
+ {
+  "id": "fox_l3",
+  "body": "quadruped",
+  "prompt": "a fox standing on all four legs wearing a scarf, a small backpack and a bell on a collar, three-quarter view, full body, bushy tail"
+ },
+ {
+  "id": "chest_l1",
+  "body": "object",
+  "prompt": "a plain wooden treasure chest with a closed lid, three-quarter view, whole object"
+ },
+ {
+  "id": "chest_l2",
+  "body": "object",
+  "prompt": "a wooden treasure chest with iron bands and a padlock, closed, three-quarter view, whole object"
+ },
+ {
+  "id": "chest_l3",
+  "body": "object",
+  "prompt": "an ornate treasure chest with iron bands, a padlock, gold corner pieces and a carved lid, closed, three-quarter view, whole object"
+ },
+ {
+  "id": "mech_l1",
+  "body": "biped",
+  "prompt": "a small clockwork robot with a round body, two arms and two legs, no accessories, full body, standing, facing the viewer"
+ },
+ {
+  "id": "mech_l2",
+  "body": "biped",
+  "prompt": "a clockwork robot with a large brass gear on its chest, two arms and two legs, full body, standing, facing the viewer"
+ },
+ {
+  "id": "mech_l3",
+  "body": "biped",
+  "prompt": "a clockwork robot with brass gears on its chest, a chimney vent on its back, a bolted side panel and a cannon on one arm, full body, standing, facing the viewer"
+ }
+]

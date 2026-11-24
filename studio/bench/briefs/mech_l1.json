@@ -1,0 +1,44 @@
+{
+ "prompt": "a small clockwork robot with a round body, two arms and two legs, no accessories, full body, standing, facing the viewer; 8 colours",
+ "size": 24,
+ "body": "biped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "prompt": "Idle with its gears turning",
+   "fps": 8
+  },
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "overheat",
+   "unusual": true,
+   "prompt": "Overheat: shake, vent steam, a panel pops off",
+   "fps": 10
+  },
+  {
+   "name": "volley",
+   "unusual": true,
+   "prompt": "Fire a volley and recoil",
+   "fps": 10
+  }
+ ]
+}

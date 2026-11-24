@@ -8,23 +8,34 @@ layered, rigged and animated. The Pixel Art Studio trailer cast was designed wit
 
 ## Showcases
 
-Three things made with this pipeline. Each page has every animation, the numbers and the method.
+Games, multi-direction characters, trailers, and animated scenes built with this pipeline and **Pixel Art Studio for Unity**.
 
 <table>
 <tr>
+<td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pan-demonium/"><img src="docs/pan-demonium/media/01_burners_and_oil.png" alt="PAN-DEMONIUM: HD-2D kitchen-tool boss brawler" width="100%"></a></td>
+<td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/"><img src="docs/studio/media/S_overheat.gif" alt="Pixel Studio: Showcase_mech 8-direction clockwork robot" width="100%"></a></td>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/"><img src="docs/pixel-art-studio/media/scenes/intro-x2.gif" alt="The Pixel Art Studio trailer's intro" width="100%"></a></td>
+</tr>
+<tr>
+<td valign="top"><b>PAN-DEMONIUM</b><br>An arcade HD-2D kitchen-tool boss brawler for the Official Unity Game Jam 2026 (theme: <i>Lucky Number</i>): 9 playable kitchen-tool bosses, a 5&times;5 bingo card draft, a 9-key microwave perk pad, and destructible kitchen hazards.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pan-demonium/">Showcase</a> &middot; <a href="https://hardcore-budget.itch.io/pan-demonium">Play on itch.io</a> &middot; <a href="https://youtu.be/i9i3w96CdiM">Teaser</a></td>
+<td valign="top"><b>Pixel Studio (<code>Showcase_mech</code>)</b><br>A 48 px, 8-direction clockwork robot built and reviewed stage by stage through the local <code>studio/</code> platform by two agents (Implementer + Judge): 18-joint 3D skeleton, part segmentation, 567 cels, and 15 animations (120 assemblies).<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/">Showcase</a> &middot; <a href="studio/README.md">Platform guide</a> &middot; <a href="examples/showcase_mech">source</a></td>
+<td valign="top"><b>Pixel Art Studio Trailers (1.x&ndash;3.0)</b><br>130 s across the 1.x retro stages, 2.0 modular rigs, and 3.0 HD-2D village and boss fight, all built as <code>.pas</code> documents through the plugin's verbs.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/">Breakdown</a> &middot; <a href="https://youtu.be/aBeEblpDx5o">Watch 3.0 in 4K</a></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/office-chase/"><img src="docs/office-chase/media/overview.png" alt="Office Chase: top-down office breakdown" width="100%"></a></td>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/ashen-peak/"><img src="docs/ashen-peak/media/fight_x2.gif" alt="Ashen Peak: the full fight loop" width="100%"></a></td>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/drowned-shrine/"><img src="docs/drowned-shrine/media/shrine_x2.gif" alt="The Drowned Shrine: the full battle loop" width="100%"></a></td>
 </tr>
 <tr>
-<td valign="top"><b>Pixel Art Studio trailer</b><br>104 s at 480 &times; 270: nine characters, six stages and a UI kit, all built as plugin documents by agents, a five-zone hub that unlocks level by level, and a haunted level that shows scene lights in three render pipelines.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/">Breakdown</a> &middot; <a href="https://youtu.be/WxdEQH4bKfU">Watch in 4K on YouTube</a></td>
+<td valign="top"><b>Office Chase</b><br>A 66 s, 60 fps top-down corporate pursuit through a cubicle floor with 6 multi-phase destructible props and 4 ambient office loops.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/office-chase/">Page</a></td>
 <td valign="top"><b>Ashen Peak</b><br>An arcade fight: two fighters, 28 moves, 137 frames, every frame at 0 pinholes.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/ashen-peak/">Page</a> &middot; <a href="scenes/ashen_peak">source</a></td>
 <td valign="top"><b>The Drowned Shrine</b><br>A turn-based battle: tiles, lighting, effects, UI and two fighters, a 336-tick loop.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/drowned-shrine/">Page</a> &middot; <a href="scenes/drowned_shrine">source</a></td>
 </tr>
 </table>
 
-Both scenes rebuild from [`scenes/`](scenes/README.md) with no GPU, identical frame for frame. There is also a
-[behind-the-scenes video](https://youtu.be/r_fc4_3jlh4) of the plugin at work.
+The scene showcases rebuild from [`scenes/`](scenes/README.md) with no GPU, identical frame for frame. There are also
+behind-the-scenes videos for [3.0](https://youtu.be/tiVeYGVkB3s), [2.0](https://youtu.be/EIyiS7JrDjE), and
+[1.x](https://youtu.be/r_fc4_3jlh4).
 
 ## Pixel Art Studio for Unity
 
@@ -57,9 +68,9 @@ cd Pixel-Art-Pipeline
 ```
 
 The installer clones ComfyUI and the ComfyUI-GGUF node at the tested commits into `./ComfyUI` (or uses the one in
-`$COMFYUI_DIR` as it is), makes a Python venv with PyTorch and the requirements, downloads the six model files
-(about 13 GB) and checks each one's SHA-256, asks before installing the two Claude Code skills into
-`~/.claude/skills`, and prints the next commands. It is safe to run again.
+`$COMFYUI_DIR`, makes a Python venv with PyTorch and the requirements, downloads the six model files
+(about 13 GB) and checks each one's SHA-256, asks before installing the three agent skills into
+`$SKILLS_DIR` (or `.claude/skills`), and prints the next commands. It is safe to run again.
 
 | Option (`install.sh` / `install.ps1`) | Does |
 |---|---|
@@ -76,8 +87,8 @@ Hugging Face, set `HF_TOKEN`, and run the installer again. Read each model's lic
 
 | Platform | Status |
 |---|---|
-| Linux | Tested. The pipeline was built and run on Ubuntu; the installer has been checked with `--dry-run`. |
-| Windows | Being tested by the maintainer (`install.ps1`, `scripts/start_comfy.ps1`). |
+| Linux | Tested. The pipeline was built and run on Ubuntu Linux; the installer has been checked with `--dry-run`. |
+| Windows | Untested (PowerShell scripts `install.ps1` and `scripts/start_comfy.ps1` are provided). |
 | macOS | Untested. PyTorch on macOS uses MPS or the CPU. |
 
 ## Requirements
@@ -220,46 +231,95 @@ version.
    *Manual: Chapter 10 "Animation", Chapter 19 "An animated fighter: Brash and Bonk", Chapter 22 "The agent scripting
    surface", Appendix C "Verb reference".*
 
-## Agent skills
+## The Pixel Studio Platform (`studio/`) & Implementer / Judge Workflow
 
-Two [Claude Code](https://claude.com/claude-code) skills come with the pipeline, in `skills/`:
+In addition to direct verb scripting, the repository includes the served **Pixel Studio** platform ([`studio/`](studio/README.md))
+and the **`pixel-studio`** skill ([`skills/pixel-studio/SKILL.md`](skills/pixel-studio/SKILL.md) and
+[`skills/pixel-studio/JUDGE.md`](skills/pixel-studio/JUDGE.md)). It connects a local web server and CLI (`python3 -m studio.desk`)
+to a Unity project running Pixel Art Studio (`StudioBridge` on `127.0.0.1:8765`), guiding a character from directional views
+and a JSON brief through every stage with either a human reviewer on the web page or a second **Judge** agent (`--as judge`).
 
-- **`pixel-rig-keyframes`** turns one Krea 2 design into a rig and key poses inside Pixel Art Studio: it decides the
-  rig, peels the design into complete layers (drawing in what each part hides), measures the joints and poses the
-  keyframes with the plugin's verbs. It includes part lists and peel orders for a knight, a dragon, a fox and a slime.
-- **`pixel-scene`** builds a whole animated scene (characters with full movesets, tiles, effects, lighting, UI) from
-  Krea 2 designs, with every frame made at pixel level and brought into Pixel Art Studio. It holds the workflow, the
-  rules learned from mistakes (`references/lessons.md`), a frame review checklist and four small review-sheet
-  scripts. The two scenes in `scenes/` are its worked examples.
+<table>
+<tr>
+<td width="25%" valign="top"><img src="docs/studio/media/S_skeleton.png" alt="Stage 3: 18-joint skeleton on S view" width="100%"><br><b>Stage 3: Skeleton</b><br>18 joints placed on the art across <code>S, SE, E, NE, N</code> and solved into a 3D rig (0 flagged joints).</td>
+<td width="25%" valign="top"><img src="docs/studio/media/S_segment.png" alt="Stage 4: Segmented parts on S view" width="100%"><br><b>Stage 4: Segment</b><br>Clean part split (<code>head</code>, <code>torso</code>, <code>gear</code>, <code>upper_arm</code>, <code>forearm</code>, <code>thigh</code>, <code>shin</code>).</td>
+<td width="25%" valign="top"><img src="docs/studio/media/S_run.gif" alt="Stage 7: Assembled run cycle" width="100%"><br><b>Stage 7: Bone + Spin Motion</b><br>8-frame <code>run</code> with shoulder pitch/roll swing and 4-phase drawn chest gear teeth.</td>
+<td width="25%" valign="top"><img src="docs/studio/media/S_breakapart.gif" alt="Stage 7: Breakapart with detached parts and fx bolts" width="100%"><br><b>Stage 7: State Cels + FX</b><br><code>breakapart</code> combining detached <code>move</code> offsets, state cels, and <code>fx</code> bolts.</td>
+</tr>
+</table>
 
-The installer offers to install them, or copy them yourself:
+### 1. Prepare the Unity Studio project and start the server
 
 ```bash
-mkdir -p ~/.claude/skills && cp -R skills/pixel-scene skills/pixel-rig-keyframes ~/.claude/skills/
+# Install StudioBridge into a Unity project that has Pixel Art Studio installed (default: ./PAS-Studio or $PAS_STUDIO_PROJECT)
+bash studio/setup_studio.sh ./PAS-Studio
+
+# Create a character from directional views (S.png .. N.png) and a brief (with W, NW, SW mirrored from E, NE, SE)
+python3 -m studio.make_character Showcase_mech examples/showcase_mech/views \
+    --brief examples/showcase_mech/brief.json --mirror --project ./PAS-Studio
+
+# Start the Unity bridge (if not running) and the local studio server (prints STUDIO_PAGE http://127.0.0.1:8780)
+bash studio/start.sh ./PAS-Studio/Assets/Characters/Showcase_mech
 ```
 
-For one project only, copy them into that project's `.claude/skills/`. Claude Code picks a skill up by its
-description; you can also ask for it by name.
+### 2. Stage-by-stage commands (`python3 -m studio.desk`)
+
+| Stage | Implementer commands | Judge commands (`--as judge`) |
+|---|---|---|
+| **3. Skeleton** | `python3 -m studio.desk joint DIR JOINT X Y`<br>`python3 -m studio.desk solve` | `python3 -m studio.evidence CHAR_DIR DIR skeleton`<br>`python3 -m studio.desk approve skeleton DIR --evidence PATH --as judge` |
+| **4. Segment** | `python3 -m studio.desk split DIR`<br>`python3 -m studio.desk paint DIR PART\|none X,Y ...` | `python3 -m studio.evidence CHAR_DIR DIR segment`<br>`python3 -m studio.desk approve segment DIR --evidence PATH --as judge` |
+| **5. Cels** | `python3 -m studio.desk cels DIR`<br>`python3 -m studio.desk celstate DIR PART STATE`<br>`python3 -m studio.desk ops '[...]' DIR_cels/layer:N` | `python3 -m studio.evidence CHAR_DIR DIR cels`<br>`python3 -m studio.desk approve cels DIR --evidence PATH --as judge` |
+| **6. Motion** | `python3 -m studio.desk motion '{"name": ...}'` (templates or keyframes with `rots`, `root`, `spin`, `cels`, `move`, `hide`) | Reviewed in motion during Stage 7 (`assembly`) |
+| **7. Assembly &amp; FX** | `python3 -m studio.desk assemble DIR ANIM`<br>`python3 -m studio.desk fx DIR ANIM`<br>`python3 -m studio.desk mirror W ANIM` | `python3 -m studio.desk gif DIR ANIM`<br>`python3 -m studio.desk note DIR FRAME X Y W H "..." --as judge`<br>`python3 -m studio.desk approve assembly DIR/ANIM --evidence PATH --as judge` |
+| **Finish Gate** | `python3 -m studio.desk progress`<br>`python3 -m studio.desk feedback` | `python3 -m studio.desk gate` (prints `DONE` and exits `0` only when all items are approved and no quest waits) |
+
+See [`studio/README.md`](studio/README.md), [`skills/pixel-studio/SKILL.md`](skills/pixel-studio/SKILL.md), and the
+[Pixel Studio showcase page](https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/) for the complete 8-direction,
+15-animation `Showcase_mech` walkthrough.
+
+## Agent skills
+
+Three agent skills come with the pipeline, in `skills/`:
+
+- **`pixel-studio`** ([`skills/pixel-studio/SKILL.md`](skills/pixel-studio/SKILL.md) and [`JUDGE.md`](skills/pixel-studio/JUDGE.md))
+  drives the local **Pixel Studio** platform (`studio/`) from a brief and directional views to a 3D-solved skeleton,
+  segmented part layers, RotSprite angle cels, custom state cels, keyframe motions, effect layers, and `.pas` assemblies,
+  reviewed stage by stage by a person on the web page or by a second judge agent (`--as judge`).
+- **`pixel-rig-keyframes`** ([`skills/pixel-rig-keyframes/SKILL.md`](skills/pixel-rig-keyframes/SKILL.md)) turns one
+  Krea 2 design into a rig and key poses inside Pixel Art Studio: it decides the rig, peels the design into complete
+  layers (drawing in what each part hides), measures the joints and poses the keyframes with the plugin's verbs. It
+  includes part lists and peel orders for a knight, a dragon, a fox and a slime.
+- **`pixel-scene`** ([`skills/pixel-scene/SKILL.md`](skills/pixel-scene/SKILL.md)) builds a whole animated scene
+  (characters with full movesets, tiles, effects, lighting, UI) from Krea 2 designs, with every frame made at pixel
+  level and brought into Pixel Art Studio. It holds the workflow, the rules learned from mistakes
+  (`references/lessons.md`), a frame review checklist and four small review-sheet scripts. The two scenes in `scenes/`
+  are its worked examples.
+
+The installer offers to install them, or copy them yourself into your agent's skills directory (default `.claude/skills/`):
+
+```bash
+mkdir -p .claude/skills && cp -R skills/pixel-studio skills/pixel-scene skills/pixel-rig-keyframes .claude/skills/
+```
 
 ## Limitations
 
 - A seed reproduces a picture only on the same hardware, drivers and ComfyUI version.
-- Rebuilding the scenes' `.pas` files needs Unity: `scenes/*/export*.py` drive a scratch Unity project holding Pixel
-  Art Studio and `unity/PasBuilder` (see [`scenes/README.md`](scenes/README.md)). This is tested with Pixel Art Studio
-  1.0 and Unity 2022.3.62f3 on Linux only.
+- Rebuilding the scenes' `.pas` files or running the `studio/` bridge needs Unity with Pixel Art Studio installed
+  (see [`studio/README.md`](studio/README.md) and [`scenes/README.md`](scenes/README.md)).
 
 ## Licences
 
 - **Code: MIT** (`LICENSE`, "Copyright (c) 2026 Hazim Emad Ismail (HardcoreBudget)"): the scripts, the installers,
-  the workflow file, the two skills, the scene source code in `scenes/`, `unity/`, and the site's HTML, CSS and
-  JavaScript.
+  the workflow file, the `studio/` platform, the three skills, the scene source code in `scenes/`, `unity/`, and the
+  site's HTML, CSS and JavaScript.
 - **Media: CC BY 4.0** (`LICENSE-MEDIA`): every image, GIF and video on the showcase site in `docs/` (the trailer and
-  behind-the-scenes videos included; the YouTube uploads are the same videos), the example designs in `examples/`, and
-  the designs, art and `.pas` files in `scenes/`. Use them for anything, commercially too; credit
+  behind-the-scenes videos included; the YouTube uploads are the same videos), the example designs and briefs in
+  `examples/`, and the designs, art and `.pas` files in `scenes/`. Use them for anything, commercially too; credit
   "Pixel Art Studio media by HardcoreBudget (CC BY 4.0)" with a link to this repository.
 
-The site loads its web fonts from Google Fonts (SIL Open Font License; not included). The behind-the-scenes video
-shows the Unity Editor, whose name, logo and interface belong to Unity Technologies.
+The site loads its web fonts from Google Fonts (SIL Open Font License; `studio/static/` bundles Silkscreen under the
+SIL Open Font License). The behind-the-scenes video shows the Unity Editor, whose name, logo and interface belong to
+Unity Technologies.
 
 The software and models below are not included; the installer downloads them. **Read and accept each licence
 yourself.** `THIRD_PARTY_NOTICES.md` has the full notices, where each licence was checked, and the Krea 2 terms that
@@ -287,19 +347,20 @@ notice.
 
 ```
 install.sh, install.ps1        one-line installers (Linux/macOS, Windows)
-requirements.txt               Pillow, numpy, SciPy for scripts/
+requirements.txt               Pillow, numpy, SciPy for scripts/ and studio/
 scripts/krea.py                generate a design (Krea 2 Turbo + pixel LoRA) through ComfyUI's HTTP API
 scripts/comfy_client.py        the HTTP helper krea.py uses
 scripts/pixel_snap.py          background removal and grid snapping
 scripts/start_comfy.sh         start ComfyUI (memory-capped, localhost only); start_comfy.ps1 for Windows
 scripts/trailer_cast.sh        the trailer cast's prompts and seeds
 workflows/krea2_pixel_api.json the API workflow krea.py queues
-skills/                        the two Claude Code skills
-examples/                      three trailer cast designs on their grid
+studio/                        the local Pixel Studio web server, desk CLI, 3D skeleton solver, cel builder, checks, and StudioBridge
+skills/                        the three agent skills (pixel-studio, pixel-scene, pixel-rig-keyframes)
+examples/                      three trailer cast designs + examples/showcase_mech (5 directional views and 15-animation brief)
 scenes/                        Ashen Peak and The Drowned Shrine: source, designs, .pas files
 unity/PasBuilder/              the headless .pas builder the scenes' export scripts drive
-docs/                          the showcase site
+docs/                          the showcase site (Pipeline, Pixel Studio, Pan-Demonium, Pixel Art Studio, Office Chase, Ashen Peak, Drowned Shrine)
 ```
 
-[asset-store]: https://assetstore.unity.com/preview/415748/1510320
+[asset-store]: https://assetstore.unity.com/packages/slug/415748
 [site]: https://hardcorebudget.github.io/Pixel-Art-Pipeline/

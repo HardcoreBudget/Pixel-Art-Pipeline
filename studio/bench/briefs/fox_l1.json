@@ -1,0 +1,44 @@
+{
+ "prompt": "a fox standing on all four legs, plain orange coat, no accessories, three-quarter view, full body, bushy tail; 8 colours",
+ "size": 24,
+ "body": "quadruped",
+ "directions": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "W",
+  "NW",
+  "SW"
+ ],
+ "mirror": {
+  "W": "E",
+  "NW": "NE",
+  "SW": "SE"
+ },
+ "animations": [
+  {
+   "name": "walk",
+   "template": "walk",
+   "fps": 10
+  },
+  {
+   "name": "run",
+   "template": "run",
+   "fps": 12
+  },
+  {
+   "name": "dig",
+   "unusual": true,
+   "prompt": "Sniff the ground, then dig",
+   "fps": 10
+  },
+  {
+   "name": "tail",
+   "unusual": true,
+   "prompt": "Chase its own tail",
+   "fps": 10
+  }
+ ]
+}
