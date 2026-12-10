@@ -22,6 +22,12 @@ Games, multi-direction characters, trailers, and animated scenes built with this
 <td valign="top"><b>Pixel Art Studio Trailers (1.x&ndash;3.0)</b><br>130 s across the 1.x retro stages, 2.0 modular rigs, and 3.0 HD-2D village and boss fight, all built as <code>.pas</code> documents through the plugin's verbs.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/">Breakdown</a> &middot; <a href="https://youtu.be/aBeEblpDx5o">Watch 3.0 in 4K</a></td>
 </tr>
 <tr>
+<td colspan="3" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/paper-dolls/"><img src="docs/paper-dolls/media/gallery.gif" alt="Paper Dolls: four characters, each item drawn once over an animated parts mask" width="100%"></a></td>
+</tr>
+<tr>
+<td colspan="3" valign="top"><b>Paper Dolls (Pixel Art Studio 3.1)</b><br>Four paper dolls in four styles and sizes, a 16 px NES knight, a 32 px top-down gunner, a 64 px moth huntress and a 96 px dragon: 123 items, each knight, gunner and dragon item drawn once over an animated parts mask and filled onto every other frame. The page is interactive: pick a character, swap its items and dye them with per-item palette swaps.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/paper-dolls/">Try it</a></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/office-chase/"><img src="docs/office-chase/media/overview.png" alt="Office Chase: top-down office breakdown" width="100%"></a></td>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/ashen-peak/"><img src="docs/ashen-peak/media/fight_x2.gif" alt="Ashen Peak: the full fight loop" width="100%"></a></td>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/drowned-shrine/"><img src="docs/drowned-shrine/media/shrine_x2.gif" alt="The Drowned Shrine: the full battle loop" width="100%"></a></td>
@@ -359,7 +365,7 @@ skills/                        the three agent skills (pixel-studio, pixel-scene
 examples/                      three trailer cast designs + examples/showcase_mech (5 directional views and 15-animation brief)
 scenes/                        Ashen Peak and The Drowned Shrine: source, designs, .pas files
 unity/PasBuilder/              the headless .pas builder the scenes' export scripts drive
-docs/                          the showcase site (Pipeline, Pixel Studio, Pan-Demonium, Pixel Art Studio, Office Chase, Ashen Peak, Drowned Shrine)
+docs/                          the showcase site (Pipeline, Pixel Studio, Pan-Demonium, Pixel Art Studio, Paper Dolls, Office Chase, Ashen Peak, Drowned Shrine)
 ```
 
 [asset-store]: https://assetstore.unity.com/packages/slug/415748

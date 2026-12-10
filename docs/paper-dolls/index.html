@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Dolls</title>
+<meta name="description" content="Four paper dolls made with Pixel Art Studio's Paper Doll tools. Pick a character, swap its items, dye them, and scroll down to see the parts masks every outfit follows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #0b0d14; --deep: #161b28; --panel: #1d2333; --rule: #3a465e;
+  --ink: #ece4cf; --muted: #969eb0; --amber: #eba04a; --amber-deep: #a8602c; --jade: #6ea842;
+  --display: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.6 var(--body); margin: 0; }
+main { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 32px 64px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1; color: var(--amber); text-shadow: 3px 3px 0 #4a2a14; }
+h2 { font-size: 1.6rem; line-height: 1.15; }
+h3 { font-size: 1.1rem; line-height: 1.2; color: var(--amber); }
+p { margin: 0; max-width: 70ch; }
+.muted { color: var(--muted); }
+.eyebrow { font: 600 0.72rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+.stack { display: grid; gap: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 0.82rem/1.4 var(--mono); color: var(--muted); }
+.facts b { color: var(--amber); font-weight: 600; font-variant-numeric: tabular-nums; }
+canvas.px { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+code { font-family: var(--mono); font-size: 0.86em; color: var(--amber); }
+a { color: var(--amber); }
+
+/* the stage */
+.play { display: grid; gap: 0; border: 3px solid var(--ink); box-shadow: 0 0 0 5px var(--ground), 0 0 0 8px var(--amber-deep); background: var(--ground); }
+#stage { width: 100%; height: auto; aspect-ratio: 480 / 192; cursor: pointer; touch-action: manipulation; }
+.picker { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--ink); }
+.picker button { font: 400 0.8rem/1.2 var(--display); color: var(--muted); background: var(--deep); border: 0; border-right: 1px solid var(--rule);
+  padding: 10px 4px; min-height: 48px; cursor: pointer; display: grid; gap: 2px; }
+.picker button:last-child { border-right: 0; }
+.picker button small { font: 400 0.68rem/1.2 var(--mono); letter-spacing: 0.04em; }
+.picker button[aria-pressed="true"] { background: var(--panel); color: var(--amber); box-shadow: inset 0 -3px 0 var(--amber); }
+.picker button:focus-visible, .ctl button:focus-visible, .swatch:focus-visible { outline: 2px solid var(--amber); outline-offset: -3px; }
+
+/* the wardrobe under it */
+.wardrobe { background: var(--panel); border-top: 3px solid var(--ink); padding: 14px; display: grid; gap: 14px; }
+.wardrobe header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+.wardrobe header h2 { font-size: 1.15rem; color: var(--amber); }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px 14px; }
+.slot { display: grid; grid-template-columns: 64px 34px 1fr 34px; align-items: center; gap: 6px; background: var(--deep); border: 1px solid var(--rule); padding: 6px; }
+.slot .name { font: 600 0.7rem/1.2 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.slot .worn { font: 400 0.82rem/1.2 var(--display); color: var(--ink); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot .worn.off { color: var(--muted); }
+.slot .dyes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.slot .dyes span { font: 600 0.62rem/1 var(--mono); color: var(--muted); letter-spacing: 0.06em; margin-right: 2px; }
+.swatch { width: 22px; height: 22px; border: 2px solid var(--ground); padding: 0; cursor: pointer; box-shadow: 0 0 0 1px var(--rule); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--amber); }
+.swatch.none { background: repeating-linear-gradient(45deg, #2a3144 0 4px, #1a2030 4px 8px); }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctl button, .step { font: 400 0.78rem/1 var(--display); color: var(--ground); background: var(--amber); border: 2px solid var(--ground);
+  box-shadow: inset 0 -3px 0 var(--amber-deep); padding: 0 12px; min-height: 36px; cursor: pointer; }
+.step { min-height: 34px; padding: 0; font-size: 0.95rem; }
+.ctl button.ghost { background: var(--deep); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.ctl .move { font: 400 0.8rem/1.2 var(--mono); color: var(--muted); align-self: center; }
+
+/* how it was made */
+.how { display: grid; gap: 26px; }
+.char { background: var(--deep); border: 1px solid var(--rule); padding: 16px; display: grid; gap: 14px; }
+.row4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.row4 figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+.row4 canvas { width: 100%; height: auto; background: #10131c; border: 1px solid var(--rule); }
+.row4 figcaption { font: 400 0.76rem/1.4 var(--mono); color: var(--muted); }
+.row4 figcaption b { color: var(--ink); font-weight: 600; }
+pre.layers { margin: 0; padding: 10px 12px; background: var(--ground); border: 1px solid var(--rule); overflow-x: auto; font: 400 0.76rem/1.55 var(--mono); color: var(--ink); max-height: 240px; }
+details summary { cursor: pointer; font: 600 0.8rem/1.4 var(--mono); color: var(--amber); }
+ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 76ch; }
+ol.steps li::marker { color: var(--amber); font-family: var(--mono); }
+footer { font: 400 0.78rem/1.6 var(--mono); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+.err { color: #e0564e; font: 400 0.85rem/1.4 var(--mono); }
+@media (max-width: 560px) {
+  .picker button { font-size: 0.68rem; }
+  .picker button small { display: none; }
+}
+</style>
+<link rel="stylesheet" href="../assets/site-tabs.css">
+</head>
+<body>
+<a class="site-skip" href="#content">Skip to content</a>
+<nav class="site-tabs" aria-label="Site">
+  <ul>
+    <li><a href="../index.html">Pipeline</a></li>
+    <li><a href="../studio/index.html">Pixel Studio</a></li>
+    <li><a href="../pan-demonium/index.html">Pan-Demonium</a></li>
+    <li><a href="../pixel-art-studio/index.html">Pixel Art Studio</a></li>
+    <li><a href="../paper-dolls/index.html" aria-current="page">Paper Dolls</a></li>
+    <li><a href="../office-chase/index.html">Office Chase</a></li>
+    <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
+    <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
+  </ul>
+</nav>
+<main id="content">
+  <header class="stack">
+    <span class="eyebrow">Pixel Art Studio 3.1 · Paper Doll tools · four styles</span>
+    <h1>Paper Dolls</h1>
+    <p>A paper doll keeps a character and its whole wardrobe in one <code>.pas</code> document: every hat, hairstyle,
+      armour piece, cape and weapon is a layer named <code>slot/item</code>, drawn over the same animation. Pick a
+      character below, step through its slots, dye any item, and change its move. The layers and frames are the
+      ones the plugin's <code>PixelDoll</code> component plays in a game.</p>
+    <div class="facts" id="facts"><span>Loading the wardrobes…</span></div>
+  </header>
+
+  <section class="stack" aria-label="Try the paper dolls">
+    <div class="play">
+      <canvas id="stage" class="px" width="480" height="192" aria-label="Four paper dolls. Click one to dress it."></canvas>
+      <div class="picker" role="group" aria-label="Choose a character" id="picker"></div>
+      <div class="wardrobe" id="wardrobe" aria-live="polite"></div>
+    </div>
+    <p class="muted">Click a character, or use the buttons under the stage. The rows show what the chosen character
+      wears; the arrows step through that slot's items, and the swatches under each row dye the item.</p>
+  </section>
+
+  <section class="stack">
+    <span class="eyebrow">Palette swaps</span>
+    <h2>Dyes are palette swaps, per item</h2>
+    <p>A dye is a palette swap that touches one item. When the document is imported, the plugin sorts each item's
+      colours: the main colour (the cloth of a cape, the steel of a helmet) can take a dye, while the outline, the trim
+      and any colours you mark as undyed, such as skin, stay as drawn. A dye then gives the main colour the new hue
+      and keeps its light and dark steps, so the shading survives. In a game it is one call,
+      <code>doll.Dye("cape", colour)</code>, and it costs no extra sprites. (The swatches on this page use a simple hue swap to show the idea.) The
+      whole-sprite palette swaps from earlier versions (<code>PaletteSwapController</code>) still work on top.</p>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="stack">
+      <span class="eyebrow">How they were made</span>
+      <h2 id="how-title">Draw the body once, draw each item once</h2>
+      <p>The slow part of a paper doll is drawing every item on every frame. The plugin's parts mask removes it. You
+        draw a plain figure with one flat colour per body part and animate that, by redrawing the parts or by posing
+        them. Then you draw each item over the figure once, on frame 1, and <b>Fill Frames</b> draws it on every other
+        frame: each piece of the item moves, turns and stretches with the part under it, and soft parts such as capes
+        bend. A part redrawn at a quarter turn is turned exactly, so 16 px art stays sharp.</p>
+      <ol class="steps">
+        <li>Open <b>Layer › Paper Doll…</b> in the Studio and add a part for every piece that moves on its own.</li>
+        <li>Animate the mask: redraw a part on a later frame, or pose it on the canvas.</li>
+        <li>Make an item (<code>hat/crown</code>), draw it over the mask on frame 1, and press <b>Fill Frames</b>.</li>
+        <li>Tick <b>Paper Doll</b> in the import settings, or choose <b>Create Paper Doll from .pas</b>, and the scene gets a dressed <code>PixelDoll</code>.</li>
+      </ol>
+    </div>
+    <div id="how"></div>
+  </section>
+
+  <footer>
+    Made with <a href="../pixel-art-studio/index.html">Pixel Art Studio</a> 3.1 for Unity. The same four characters
+    ship as the <code>PaperDollGallery</code> sample scene, with the moth huntress's dressing room in
+    <code>PaperDoll</code>. Media: CC BY 4.0.
+  </footer>
+</main>
+
+<script>
+"use strict";
+// Each doll: its folder under media/, its scale on the 480x192 stage, and the slots a shuffle keeps or often empties.
+const DOLLS = [
+  { key: "knight", title: "Knight", style: "NES, 16 px", scale: 3, required: ["body", "hair", "armour", "weapon"], oftenEmpty: ["helm", "shield", "cape"] },
+  { key: "gunner", title: "Gunner", style: "Top-down, 32 px", scale: 2, required: ["body", "legs", "top", "gun"], oftenEmpty: ["hair", "hat", "back"] },
+  { key: "mothhuntress", title: "Moth huntress", style: "Side view, 64 px", scale: 1, required: ["face", "chest", "arms", "legs", "weapon"], oftenEmpty: ["mask", "hat", "cape"] },
+  { key: "dragon", title: "Dragon", style: "Creature, 96 px", scale: 1, required: ["body"], oftenEmpty: ["hat", "scarf", "eyes", "wing"] },
+];
+// The dye colours of the plugin's dressing room sample.
+const DYES = ["#c43434", "#e27a2c", "#eac048", "#6ea842", "#2c8c74", "#46a4d0", "#3c58be", "#7c48b2", "#d66296", "#7a5036", "#e0ded4"];
+const PANEL = i => ({ x: 6 + i * 118, y: 0, w: 114, h: 176 }), FLOOR = 140;   // the stage is the sample's 480x270 screen from row 16 to 208
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const stage = document.getElementById("stage"), g = stage.getContext("2d");
+let backdrop, selected = 0, auto = false, autoAt = 0, autoTurn = 0;
+
+function load(src) { return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("missing " + src)); i.src = src; }); }
+
+// ---------------------------------------------------------------- dyes: a simple hue swap for the page
+// Each dyeable colour takes the dye's hue and saturation and keeps its own lightness, so the shading survives.
+const hex = s => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16), s.length > 7 ? parseInt(s.slice(7, 9), 16) : 255];
+function toHsl([r, g, b]) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dd = mx - mn;
+  if (!dd) return [0, 0, l];
+  const s = dd / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+  return [h * 60, s, l];
+}
+function fromHsl(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [r, g, b].map(v => Math.round((v + m) * 255));
+}
+function dyedColours(item, dye) {
+  const [dh, ds] = toHsl(hex(dye));
+  return item.colours.map((h, i) => {
+    const c = hex(h);
+    if (!item.dyed[i]) return c;
+    const [, , l] = toHsl(c);
+    return [...fromHsl((dh + 360) % 360, Math.min(1, ds * 0.9), l), c[3]];
+  });
+}
+
+// ---------------------------------------------------------------- a doll
+class Doll {
+  constructor(spec, index, data, strips) {
+    Object.assign(this, spec);
+    this.index = index; this.data = data; this.strips = strips;   // strips: layer -> canvas of every frame side by side
+    this.items = data.items; this.slots = data.slots;
+    this.worn = {}; this.dye = {};
+    for (const it of this.items) if (it.shown && !(it.slot in this.worn)) this.worn[it.slot] = it.name;
+    this.tag = 0; this.frame = data.tags.length ? data.tags[0].from : 0; this.clock = 0;
+    this.cache = new Map();
+  }
+  itemsOf(slot) { return this.items.filter(i => i.slot === slot).map(i => i.name); }
+  choices(slot) { const l = this.itemsOf(slot); return this.required.includes(slot) ? l : ["", ...l]; }
+  item(slot, name) { return this.items.find(i => i.slot === slot && i.name === name); }
+  coveredBy(slot) {   // the worn item that hides this slot, as PixelDoll.CoveredBy says
+    for (const s of this.slots) { const it = this.item(s, this.worn[s]); if (it && it.hides.includes(slot)) return it; }
+    return null;
+  }
+  hidden(entry) {
+    for (const s of this.slots) { const it = this.item(s, this.worn[s]); if (it && (it.hides.includes(entry.slot) || it.hides.includes(entry.place))) return true; }
+    return false;
+  }
+  step(slot, by) {
+    const l = this.choices(slot); if (!l.length) return;
+    const at = Math.max(0, l.indexOf(this.worn[slot] || ""));
+    const next = l[(at + by + l.length) % l.length];
+    if (next) this.worn[slot] = next; else delete this.worn[slot];
+  }
+  shuffle(rnd = Math.random) {
+    for (const s of this.slots) {
+      const real = this.itemsOf(s);
+      const empty = !this.required.includes(s) && this.oftenEmpty.includes(s) && rnd() < 0.5;
+      if (empty || !real.length) delete this.worn[s]; else this.worn[s] = real[Math.floor(rnd() * real.length)];
+      if (rnd() < 0.3) this.dye[s] = DYES[Math.floor(rnd() * DYES.length)]; else delete this.dye[s];
+    }
+  }
+  nextMove() {
+    const tags = this.data.tags; if (!tags.length) return;
+    this.tag = (this.tag + 1) % tags.length; this.frame = tags[this.tag].from; this.clock = 0;
+  }
+  tick(ms) {
+    const tags = this.data.tags, d = this.data.durations;
+    const [from, to] = tags.length ? [tags[this.tag].from, tags[this.tag].to] : [0, this.data.frames - 1];
+    this.clock += ms;
+    while (this.clock >= d[this.frame]) { this.clock -= d[this.frame]; this.frame = this.frame >= to ? from : this.frame + 1; }
+  }
+  strip(entry) {   // the layer's strip, dyed when its item wears a dye
+    const dye = this.dye[entry.slot];
+    if (!dye) return this.strips[entry.layer];
+    const key = entry.layer + dye;
+    if (!this.cache.has(key)) this.cache.set(key, recolour(this.strips[entry.layer], this.item(entry.slot, entry.item), dye));
+    return this.cache.get(key);
+  }
+  draw(ctx, x, y, s, frame = this.frame) {
+    const w = this.data.width, h = this.data.height;
+    for (const e of this.data.layers) {
+      if (this.worn[e.slot] !== e.item || this.hidden(e)) continue;
+      ctx.drawImage(this.strip(e), frame * w, 0, w, h, x, y, w * s, h * s);
+    }
+  }
+  origin() {   // top left on the stage, feet on the panel's floor
+    const p = PANEL(this.index), w = this.data.width, h = this.data.height, s = this.scale;
+    return [Math.round(p.x + p.w / 2 - this.data.pivot[0] * w * s), Math.round(FLOOR - (1 - this.data.pivot[1]) * h * s)];
+  }
+}
+
+function recolour(src, item, dye) {
+  const out = document.createElement("canvas"); out.width = src.width; out.height = src.height;
+  const c = out.getContext("2d"); c.drawImage(src, 0, 0);
+  if (!item) return out;
+  const map = new Map(), made = dyedColours(item, dye);
+  item.colours.forEach((h, i) => { if (item.dyed[i]) { const k = hex(h); map.set((k[0] << 16) | (k[1] << 8) | k[2], made[i]); } });
+  const img = c.getImageData(0, 0, out.width, out.height), px = img.data;
+  for (let i = 0; i < px.length; i += 4) {
+    if (!px[i + 3]) continue;
+    const m = map.get((px[i] << 16) | (px[i + 1] << 8) | px[i + 2]);
+    if (m) { px[i] = m[0]; px[i + 1] = m[1]; px[i + 2] = m[2]; }
+  }
+  c.putImageData(img, 0, 0);
+  return out;
+}
+
+function canvasOf(img) { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; c.getContext("2d").drawImage(img, 0, 0); return c; }
+
+// ---------------------------------------------------------------- the stage
+let dolls = [];
+function drawStage() {
+  g.clearRect(0, 0, 480, 192);
+  g.drawImage(backdrop, 0, 16, 480, 192, 0, 0, 480, 192);
+  dolls.forEach((d, i) => {
+    const p = PANEL(i), [x, y] = d.origin();
+    g.save(); g.beginPath(); g.rect(p.x, p.y, p.w, p.h); g.clip();
+    d.draw(g, x, y, d.scale);
+    g.restore();
+    if (i !== selected) { g.fillStyle = "rgba(6,7,12,0.45)"; g.fillRect(p.x, p.y, p.w, p.h); }
+    g.fillStyle = i === selected ? "#eba04a" : "#3a465e";
+    g.fillRect(p.x, p.y, p.w, 1); g.fillRect(p.x, p.y + p.h - 1, p.w, 1); g.fillRect(p.x, p.y, 1, p.h); g.fillRect(p.x + p.w - 1, p.y, 1, p.h);
+    if (i === selected) { g.fillRect(p.x, p.y + 1, p.w, 1); g.fillRect(p.x, p.y + p.h - 2, p.w, 1); g.fillRect(p.x + 1, p.y, 1, p.h); g.fillRect(p.x + p.w - 2, p.y, 1, p.h); }
+    g.font = "8px Silkscreen"; g.textAlign = "center"; g.textBaseline = "top";
+    g.fillStyle = "#ece4cf"; g.fillText(d.title.toUpperCase(), p.x + p.w / 2, p.y + p.h - 24);
+    g.fillStyle = "#969eb0"; g.fillText(d.style.toUpperCase(), p.x + p.w / 2, p.y + p.h - 14);
+  });
+}
+
+stage.addEventListener("click", e => {
+  const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 480;
+  const i = Math.max(0, Math.min(3, Math.floor((x - 4) / 118)));
+  select(i);
+});
+
+// ---------------------------------------------------------------- the picker and the wardrobe
+const picker = document.getElementById("picker"), wardrobe = document.getElementById("wardrobe");
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "on") for (const [ev, f] of Object.entries(v)) n.addEventListener(ev, f); else if (k === "text") n.textContent = v; else n.setAttribute(k, v); }
+  kids.forEach(k => n.append(k)); return n;
+}
+function buildPicker() {
+  picker.innerHTML = "";
+  dolls.forEach((d, i) => picker.append(el("button", { type: "button", "aria-pressed": String(i === selected), on: { click: () => select(i) } },
+    el("span", { text: d.title }), el("small", { text: d.style }))));
+}
+function select(i) { selected = i; buildPicker(); buildWardrobe(); }
+function pretty(s) { return s.replace(/_/g, " "); }
+function buildWardrobe() {
+  const d = dolls[selected]; wardrobe.innerHTML = "";
+  const tag = d.data.tags[d.tag];
+  wardrobe.append(el("header", {}, el("h2", { text: `${d.title} · ${d.style}` }),
+    el("span", { class: "muted", style: "font:400 0.78rem/1.3 var(--mono)", text: `${d.slots.length} slots · ${d.items.length} items · ${d.data.frames} frames` })));
+  const rows = el("div", { class: "slots" });
+  for (const s of d.slots) {
+    const cover = d.coveredBy(s), worn = d.worn[s];
+    const label = cover ? `hidden by ${pretty(cover.name)}` : worn ? pretty(worn) : "none";
+    const row = el("div", { class: "slot" },
+      el("span", { class: "name", text: s }),
+      el("button", { type: "button", class: "step", "aria-label": `Previous ${s}`, text: "‹", on: { click: () => { d.step(s, -1); buildWardrobe(); } } }),
+      el("span", { class: "worn" + (worn && !cover ? "" : " off"), text: label }),
+      el("button", { type: "button", class: "step", "aria-label": `Next ${s}`, text: "›", on: { click: () => { d.step(s, 1); buildWardrobe(); } } }));
+    const it = d.item(s, worn);
+    if (it && it.dyed.some(Boolean)) {
+      const dyes = el("div", { class: "dyes", role: "group", "aria-label": `Dye the ${s}` }, el("span", { text: "DYE" }));
+      dyes.append(el("button", { type: "button", class: "swatch none", title: "As drawn", "aria-label": "As drawn", "aria-pressed": String(!d.dye[s]), on: { click: () => { delete d.dye[s]; buildWardrobe(); } } }));
+      for (const c of DYES) dyes.append(el("button", { type: "button", class: "swatch", style: `background:${c}`, title: c, "aria-label": `Dye ${c}`, "aria-pressed": String(d.dye[s] === c), on: { click: () => { d.dye[s] = c; buildWardrobe(); } } }));
+      row.append(dyes);
+    }
+    rows.append(row);
+  }
+  wardrobe.append(rows);
+  wardrobe.append(el("div", { class: "ctl" },
+    el("button", { type: "button", text: "Next move", on: { click: () => { d.nextMove(); buildWardrobe(); } } }),
+    el("span", { class: "move", text: tag ? `move: ${tag.name}` : "" }),
+    el("button", { type: "button", text: "Shuffle", on: { click: () => { d.shuffle(); buildWardrobe(); } } }),
+    el("button", { type: "button", text: "Shuffle all", on: { click: () => { dolls.forEach(x => x.shuffle()); buildWardrobe(); } } }),
+    el("button", { type: "button", class: "ghost", "aria-pressed": String(auto), text: auto ? "Auto: on" : "Auto: off", on: { click: () => { auto = !auto; autoAt = 0; buildWardrobe(); } } })));
+}
+
+// ---------------------------------------------------------------- how it was made
+const how = [];
+function buildHow() {
+  const root = document.getElementById("how");
+  for (const d of dolls) {
+    const w = d.data.width, h = d.data.height, s = Math.max(1, Math.floor(180 / Math.max(w, h)));
+    const card = el("article", { class: "char" });
+    card.append(el("h3", { text: `${d.title} · ${d.style}` }));
+    const layerList = d.data.layers.map(e => `${e.place}/${e.item}`).filter((v, i, a) => a.indexOf(v) === i);
+    if (d.data.mask) {
+      // the item to show: the first one in a slot with several items, worn by default if possible
+      const want = { knight: ["weapon", "sword"], gunner: ["gun", "revolver"], dragon: ["wing", "bat"] }[d.key];
+      const pick = (want && d.item(want[0], want[1])) || d.items.find(i => i.shown) || d.items[0];
+      const entries = d.data.layers.filter(e => e.slot === pick.slot && e.item === pick.name);
+      const figs = [
+        ["mask", "The parts mask", "one flat colour per part, animated by hand, every move in turn"],
+        ["once", "One item, frame 1", `<b>${pick.slot}/${pretty(pick.name)}</b>, drawn once over the mask`],
+        ["fill", "After Fill Frames", "the same item on every frame, following its parts"],
+        ["all", "Everything worn", "every worn item, each filled the same way"],
+      ];
+      const row = el("div", { class: "row4" });
+      const canvases = {};
+      for (const [k, t, c] of figs) {
+        const cv = el("canvas", { class: "px", width: w * s, height: h * s, "aria-label": t });
+        canvases[k] = cv;
+        const cap = el("figcaption"); cap.innerHTML = `<b>${t}</b><br>${c}`;
+        row.append(el("figure", {}, cv, cap));
+      }
+      card.append(el("p", { class: "muted", text: d.key === "knight" ? "The weapon part is redrawn in quarter turns for the swing, so every outfit's weapon stays pixel-sharp at 16 px." :
+        d.key === "gunner" ? "The gun is rubbed out of the mask during the dodge roll, so whatever gun is worn disappears there too." :
+        "The wing and the body are separate parts; each accessory was drawn once on the resting dragon." }));
+      card.append(row);
+      how.push({ d, s, canvases, entries, mask: d.maskStrip, frame: 0, clock: 0 });
+    } else {
+      card.append(el("p", { class: "muted", text: "The moth huntress was made the other way: every outfit is a complete drawing on every frame, cut onto layers so any piece mixes with any other. Both kinds import the same way and dress the same way in a game." }));
+    }
+    const det = el("details", {}, el("summary", { text: `Its layers (${layerList.length})` }), el("pre", { class: "layers", text: layerList.join("\n") }));
+    card.append(det);
+    root.append(card);
+  }
+}
+function drawHow(ms) {
+  for (const h of how) {
+    // each card plays every frame of the document, every move in turn, on its own clock
+    if (!reduceMotion) { h.clock += ms; while (h.clock >= h.d.data.durations[h.frame]) { h.clock -= h.d.data.durations[h.frame]; h.frame = (h.frame + 1) % h.d.data.frames; } }
+    const { d, s, canvases, entries, mask } = h, w = d.data.width, ht = d.data.height, f = h.frame;
+    for (const k in canvases) { const c = canvases[k].getContext("2d"); c.imageSmoothingEnabled = false; c.clearRect(0, 0, w * s, ht * s); }
+    canvases.mask.getContext("2d").drawImage(mask, f * w, 0, w, ht, 0, 0, w * s, ht * s);
+    const once = canvases.once.getContext("2d"), fill = canvases.fill.getContext("2d");
+    once.globalAlpha = 0.35; once.drawImage(mask, 0, 0, w, ht, 0, 0, w * s, ht * s); once.globalAlpha = 1;
+    fill.globalAlpha = 0.35; fill.drawImage(mask, f * w, 0, w, ht, 0, 0, w * s, ht * s); fill.globalAlpha = 1;
+    for (const e of entries) {
+      once.drawImage(d.strips[e.layer], 0, 0, w, ht, 0, 0, w * s, ht * s);
+      fill.drawImage(d.strips[e.layer], f * w, 0, w, ht, 0, 0, w * s, ht * s);
+    }
+    d.draw(canvases.all.getContext("2d"), 0, 0, s, f);
+  }
+}
+
+// ---------------------------------------------------------------- run
+async function start() {
+  try {
+    backdrop = await load("media/stage.png");
+    dolls = await Promise.all(DOLLS.map(async (spec, i) => {
+      const data = await (await fetch(`media/${spec.key}/doll.json`)).json();
+      const strips = {};
+      await Promise.all([...new Set(data.layers.map(e => e.layer))].map(async l => { strips[l] = canvasOf(await load(`media/${spec.key}/layer${l}.png`)); }));
+      const d = new Doll(spec, i, data, strips);
+      if (data.mask) d.maskStrip = await load(`media/${spec.key}/mask.png`);
+      return d;
+    }));
+  } catch (err) {
+    document.getElementById("facts").innerHTML = `<span class="err">Could not load the paper dolls (${err.message}).</span>`;
+    return;
+  }
+  const items = dolls.reduce((n, d) => n + d.items.length, 0), frames = dolls.reduce((n, d) => n + d.data.frames, 0);
+  document.getElementById("facts").innerHTML =
+    `<span><b>4</b> paper dolls, 16 to 96 px</span><span><b>${items}</b> items</span><span><b>${frames}</b> frames</span><span><b>${DYES.length}</b> dyes for any dyeable item</span>`;
+  g.imageSmoothingEnabled = false;
+  buildPicker(); buildWardrobe(); buildHow();
+  await document.fonts.load("8px Silkscreen").catch(() => {});
+  let last = performance.now();
+  function frame(now) {
+    const ms = Math.min(100, now - last); last = now;
+    if (!reduceMotion) dolls.forEach(d => d.tick(ms));
+    if (auto) {
+      autoAt += ms;
+      if (autoAt > 2200) { autoAt = 0; const d = dolls[autoTurn % 4]; if (Math.floor(autoTurn / 4) % 2) d.shuffle(); else d.nextMove(); autoTurn++; if (d.index === selected) buildWardrobe(); }
+    }
+    drawStage(); drawHow(ms);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+start();
+</script>
+</body>
+</html>
