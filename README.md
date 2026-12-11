@@ -368,5 +368,5 @@ unity/PasBuilder/              the headless .pas builder the scenes' export scri
 docs/                          the showcase site (Pipeline, Pixel Studio, Pan-Demonium, Pixel Art Studio, Paper Dolls, Office Chase, Ashen Peak, Drowned Shrine)
 ```
 
-[asset-store]: https://assetstore.unity.com/packages/slug/415748
+[asset-store]: https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748
 [site]: https://hardcorebudget.github.io/Pixel-Art-Pipeline/
