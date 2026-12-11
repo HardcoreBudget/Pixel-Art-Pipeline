@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixel Art Studio Trailer</title>
+<title>Pixel Art Studio for Unity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap">
@@ -85,6 +85,18 @@ figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 8px; }
 .mast h1 { font: 700 clamp(2.1rem, 7vw, 4.4rem)/1.02 var(--display); letter-spacing: 0.01em; }
 .mast h1 span { color: var(--accent-text); display: block; }
 .lede { font-size: 1.15rem; max-width: 60ch; }
+.store-cta { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.store-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--accent); color: var(--on-accent);
+  font: 700 0.95rem/1.2 var(--display); letter-spacing: 0.03em; text-decoration: none; border-radius: 4px; box-shadow: 0 4px 0 #a87700; }
+.store-btn:hover { filter: brightness(1.08); }
+.store-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.store-alt { color: var(--accent-text); font-weight: 700; }
+.store-banner { display: block; border: 1px solid var(--line); line-height: 0; }
+.store-banner img { width: 100%; height: auto; image-rendering: pixelated; }
+.store-points { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 70ch; }
+.trailers-intro { padding-top: 36px; }
+.trailers-intro p { max-width: 70ch; }
+
 
 /* sticky level select */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: 28px -16px 0; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -275,23 +287,47 @@ footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--lin
 <body class="site-body-padded">
 <a class="site-skip" href="#content">Skip to content</a>
 <nav class="site-tabs" aria-label="Site">
-  <ul>
-    <li><a href="../index.html">Pipeline</a></li>
-    <li><a href="../studio/index.html">Pixel Studio</a></li>
-    <li><a href="../pan-demonium/index.html">Pan-Demonium</a></li>
-    <li><a href="../pixel-art-studio/index.html" aria-current="page">Pixel Art Studio</a></li>
-    <li><a href="../paper-dolls/index.html">Paper Dolls</a></li>
-    <li><a href="../office-chase/index.html">Office Chase</a></li>
-    <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
-    <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
-  </ul>
+  <div class="site-tabs-in">
+    <a class="site-brand" href="../index.html">Pixel-Art-Pipeline</a>
+    <ul class="site-group" aria-label="Tools">
+      <li class="site-group-label" aria-hidden="true">Tools</li>
+      <li><a href="../pixel-art-studio/index.html" aria-current="page">Pixel Art Studio</a></li>
+      <li><a href="../studio/index.html">Character Platform</a></li>
+    </ul>
+    <ul class="site-group" aria-label="Showcases">
+      <li class="site-group-label" aria-hidden="true">Showcases</li>
+      <li><a href="../paper-dolls/index.html">Paper Dolls</a></li>
+      <li><a href="../pan-demonium/index.html">PAN-DEMONIUM</a></li>
+      <li><a href="../office-chase/index.html">Office Chase</a></li>
+      <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
+      <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
+    </ul>
+    <a class="site-buy" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Get Pixel Art Studio <span>on the Asset Store</span></a>
+  </div>
 </nav>
 <div class="wrap" id="content">
 <header class="mast">
-  <p class="eyebrow">Pixel Art Studio for Unity &middot; trailer breakdown</p>
-  <h1>Pixel Art Studio <span>Trailer</span></h1>
-  <p class="lede">Three trailers. The 3.0 trailer comes first: 130.8 seconds introducing HD-2D, overworld route navigation, dynamic lighting across day and night, and the multi-phase Bell-Warden boss fight with live mid-battle weapon swaps. The 2.0 trailer: 119 seconds, six new levels on a World 2 map. The 1.x trailer is 104 seconds at 480 &times; 270. Nine characters, six stages and a UI kit were built as <code>.pas</code> documents by agents working through the plugin's own verbs, then scripted beat by beat, recorded in Unity and checked pixel for pixel.</p>
+  <p class="eyebrow">Unity plugin &middot; on the Unity Asset Store</p>
+  <h1>Pixel Art Studio <span>for Unity</span></h1>
+  <p class="lede">A pixel-art editor inside the Unity Editor: layers, indexed palettes and ramps, animation and tags,
+    tiles, rigs and poses, paper dolls, HD-2D, and a scripting surface that agents drive. Everything on this site was
+    drawn, rigged and animated in it.</p>
+  <div class="store-cta">
+    <a class="store-btn" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Get Pixel Art Studio on the Asset Store</a>
+    <a class="store-alt" href="#trailer-3">Watch the trailers</a>
+  </div>
+  <a class="store-banner" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748"><img src="media/store/banner.png" width="1200" height="630" alt="Pixel Art Studio: draw, layer and animate inside Unity" loading="eager"></a>
+  <ul class="store-points">
+    <li><b>Draw</b> with pixel-perfect lines, curves, dithering, shading ramps, symmetry and custom brushes.</li>
+    <li><b>Layer</b> with groups, clipping, adjustment layers and Y-sorting that carry into your scenes.</li>
+    <li><b>Animate</b> with frames, tags, onion skins, rigs and poses, and paper dolls that swap clothes at runtime.</li>
+    <li><b>Ship</b> sprites, tiles and animation clips straight from <code>.pas</code> documents, re-imported on every save.</li>
+  </ul>
 </header>
+<section class="trailers-intro" aria-labelledby="h-trailers">
+  <h2 id="h-trailers" class="levelcard">The trailers</h2>
+  <p>Three trailers. The 3.0 trailer comes first: 130.8 seconds introducing HD-2D, overworld route navigation, dynamic lighting across day and night, and the multi-phase Bell-Warden boss fight with live mid-battle weapon swaps. The 2.0 trailer: 119 seconds, six new levels on a World 2 map. The 1.x trailer is 104 seconds at 480 &times; 270. Nine characters, six stages and a UI kit were built as <code>.pas</code> documents by agents working through the plugin's own verbs, then scripted beat by beat, recorded in Unity and checked pixel for pixel.</p>
+</section>
 </div>
 
 <nav class="nav" aria-label="Sections">
@@ -1490,7 +1526,7 @@ footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--lin
 
 <footer>
   <p>Sources: <code>trailer.json</code>, <code>cast.json</code>, the build logs and reports, the fallback log, the op logs and the capture folders. Recorded 2026-10-08; the intro, the four hub returns, 1-3, 1-4, 1-5, ALL CLEAR and the credits were recorded again on 2026-10-11.</p>
-  <p>The Pixel Art Studio user manual ships inside the <a href="../index.html#h-plugin">Pixel Art Studio package</a> (<code>Assets/PixelArtStudio/Documentation/PixelArtStudio-Manual.pdf</code>), and its chapter 25 covers the pipeline the cast was designed with: <a href="../index.html">Pixel-Art-Pipeline</a>.</p>
+  <p>The Pixel Art Studio user manual ships inside the <a href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Pixel Art Studio package</a> (<code>Assets/PixelArtStudio/Documentation/PixelArtStudio-Manual.pdf</code>), and its chapter 25 covers the pipeline the cast was designed with: <a href="../index.html">Pixel-Art-Pipeline</a>.</p>
   <p>The images, GIFs and the trailer and behind-the-scenes videos on this page are CC BY 4.0 (<a href="https://github.com/HardcoreBudget/Pixel-Art-Pipeline/blob/main/LICENSE-MEDIA">LICENSE-MEDIA</a>); the YouTube uploads are the same videos.</p>
 </footer>
 </div>

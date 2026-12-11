@@ -3,7 +3,7 @@ name: pixel-studio
 description: Use to make or animate a pixel-art character in Pixel Art Studio through the local studio platform - from a brief and 8 (or fewer) direction views to a skeleton, part layers, angle cels, motions (walk, run, idle, custom keyframes) and frames saved in the character's .pas documents, reviewed stage by stage by the person on a web page or by a judge agent. Also when asked to "start the studio", "show me the page", or to answer quests from the studio page.
 ---
 
-# Pixel Studio
+# Character Platform
 
 The studio is a web page plus a Unity editor running Pixel Art Studio. The person watches and steers every stage on
 the page; you (the worker) do the work with `desk` commands; every change lands in the character's `.pas` files.

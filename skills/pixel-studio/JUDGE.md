@@ -1,4 +1,4 @@
-# Judging in the Pixel Studio
+# Judging in the Character Platform
 
 You review a worker's character the way the person would, through the same page structures: quests with areas,
 approvals, reopenings. The person can read every word later or step in. **You never fix the work yourself.**

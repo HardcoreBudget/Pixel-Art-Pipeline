@@ -1,10 +1,14 @@
 # Pixel-Art-Pipeline
 
-Pixel-art character and prop **designs** from a text prompt, made locally with **Krea 2 Turbo** and e-n-v-y's
-**Krea-2-Pixel-Art LoRA** in ComfyUI, and the route that takes them into **Pixel Art Studio** (a Unity plugin) to be
-layered, rigged and animated. The Pixel Art Studio trailer cast was designed with it.
+**[Get Pixel Art Studio on the Unity Asset Store][asset-store]** &middot; **[Showcase site][site]** &middot;
+**[Trailer on YouTube](https://youtu.be/aBeEblpDx5o)**
 
-**Showcase site:** [hardcorebudget.github.io/Pixel-Art-Pipeline][site]
+This repository has two parts:
+
+| | What it is | Price |
+|---|---|---|
+| **[Pixel Art Studio][asset-store]** | The Unity plugin: a pixel-art editor inside the Unity Editor (layers, palettes and ramps, animation, tiles, rigs, paper dolls, HD-2D, and a scripting surface agents drive). Every showcase below was drawn in it. | Paid, on the Unity Asset Store |
+| **The pipeline** (this repository) | Character and prop **designs** from a text prompt, made locally with **Krea 2 Turbo** and e-n-v-y's **Krea-2-Pixel-Art LoRA** in ComfyUI, and the **[Character Platform](#the-character-platform-studio--implementer--judge-workflow)** that rigs and animates them in 8 directions inside Pixel Art Studio. | Free, MIT |
 
 ## Showcases
 
@@ -13,13 +17,13 @@ Games, multi-direction characters, trailers, and animated scenes built with this
 <table>
 <tr>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pan-demonium/"><img src="docs/pan-demonium/media/01_burners_and_oil.png" alt="PAN-DEMONIUM: HD-2D kitchen-tool boss brawler" width="100%"></a></td>
-<td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/"><img src="docs/studio/media/S_overheat.gif" alt="Pixel Studio: Showcase_mech 8-direction clockwork robot" width="100%"></a></td>
+<td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/"><img src="docs/studio/media/S_overheat.gif" alt="Character Platform: Showcase_mech 8-direction clockwork robot" width="100%"></a></td>
 <td width="33%" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/"><img src="docs/pixel-art-studio/media/scenes/intro-x2.gif" alt="The Pixel Art Studio trailer's intro" width="100%"></a></td>
 </tr>
 <tr>
 <td valign="top"><b>PAN-DEMONIUM</b><br>An arcade HD-2D kitchen-tool boss brawler for the Official Unity Game Jam 2026 (theme: <i>Lucky Number</i>): 9 playable kitchen-tool bosses, a 5&times;5 bingo card draft, a 9-key microwave perk pad, and destructible kitchen hazards.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pan-demonium/">Showcase</a> &middot; <a href="https://hardcore-budget.itch.io/pan-demonium">Play on itch.io</a> &middot; <a href="https://youtu.be/i9i3w96CdiM">Teaser</a></td>
-<td valign="top"><b>Pixel Studio (<code>Showcase_mech</code>)</b><br>A 48 px, 8-direction clockwork robot built and reviewed stage by stage through the local <code>studio/</code> platform by two agents (Implementer + Judge): 18-joint 3D skeleton, part segmentation, 567 cels, and 15 animations (120 assemblies).<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/">Showcase</a> &middot; <a href="studio/README.md">Platform guide</a> &middot; <a href="examples/showcase_mech">source</a></td>
-<td valign="top"><b>Pixel Art Studio Trailers (1.x&ndash;3.0)</b><br>130 s across the 1.x retro stages, 2.0 modular rigs, and 3.0 HD-2D village and boss fight, all built as <code>.pas</code> documents through the plugin's verbs.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/">Breakdown</a> &middot; <a href="https://youtu.be/aBeEblpDx5o">Watch 3.0 in 4K</a></td>
+<td valign="top"><b>Clockwork robot (Character Platform)</b><br>A 48 px, 8-direction clockwork robot built and reviewed stage by stage through the local <code>studio/</code> platform by two agents (Implementer + Judge): 18-joint 3D skeleton, part segmentation, 567 cels, and 15 animations (120 assemblies).<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/">Showcase</a> &middot; <a href="studio/README.md">Platform guide</a> &middot; <a href="examples/showcase_mech">source</a></td>
+<td valign="top"><b>Pixel Art Studio trailers (1.x&ndash;3.0)</b><br>130 s across the 1.x retro stages, 2.0 modular rigs, and 3.0 HD-2D village and boss fight, all built as <code>.pas</code> documents through the plugin's verbs.<br><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/pixel-art-studio/">Breakdown</a> &middot; <a href="https://youtu.be/aBeEblpDx5o">Watch 3.0 in 4K</a></td>
 </tr>
 <tr>
 <td colspan="3" valign="top"><a href="https://hardcorebudget.github.io/Pixel-Art-Pipeline/paper-dolls/"><img src="docs/paper-dolls/media/gallery.gif" alt="Paper Dolls: four characters, each item drawn once over an animated parts mask" width="100%"></a></td>
@@ -45,9 +49,8 @@ behind-the-scenes videos for [3.0](https://youtu.be/tiVeYGVkB3s), [2.0](https://
 
 ## Pixel Art Studio for Unity
 
-The layering, rigging and animation happen in **Pixel Art Studio**, a pixel-art editor inside the Unity Editor (layers,
-indexed palettes and ramps, animation, tiles, rigs and poses, and a scripting surface that agents drive):
-**[Pixel Art Studio on the Unity Asset Store][asset-store]**. Its user manual ships inside the package
+The layering, rigging and animation happen in **Pixel Art Studio**, a pixel-art editor inside the Unity Editor:
+**[get it on the Unity Asset Store][asset-store]**. Its user manual ships inside the package
 (`Assets/PixelArtStudio/Documentation/PixelArtStudio-Manual.pdf`); chapter 25, "Designs from a prompt: the Krea 2
 pipeline", walks through this pipeline.
 
@@ -237,9 +240,9 @@ version.
    *Manual: Chapter 10 "Animation", Chapter 19 "An animated fighter: Brash and Bonk", Chapter 22 "The agent scripting
    surface", Appendix C "Verb reference".*
 
-## The Pixel Studio Platform (`studio/`) & Implementer / Judge Workflow
+## The Character Platform (`studio/`) & Implementer / Judge Workflow
 
-In addition to direct verb scripting, the repository includes the served **Pixel Studio** platform ([`studio/`](studio/README.md))
+In addition to direct verb scripting, the repository includes the served **Character Platform** ([`studio/`](studio/README.md))
 and the **`pixel-studio`** skill ([`skills/pixel-studio/SKILL.md`](skills/pixel-studio/SKILL.md) and
 [`skills/pixel-studio/JUDGE.md`](skills/pixel-studio/JUDGE.md)). It connects a local web server and CLI (`python3 -m studio.desk`)
 to a Unity project running Pixel Art Studio (`StudioBridge` on `127.0.0.1:8765`), guiding a character from directional views
@@ -280,7 +283,7 @@ bash studio/start.sh ./PAS-Studio/Assets/Characters/Showcase_mech
 | **Finish Gate** | `python3 -m studio.desk progress`<br>`python3 -m studio.desk feedback` | `python3 -m studio.desk gate` (prints `DONE` and exits `0` only when all items are approved and no quest waits) |
 
 See [`studio/README.md`](studio/README.md), [`skills/pixel-studio/SKILL.md`](skills/pixel-studio/SKILL.md), and the
-[Pixel Studio showcase page](https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/) for the complete 8-direction,
+[Character Platform page](https://hardcorebudget.github.io/Pixel-Art-Pipeline/studio/) for the complete 8-direction,
 15-animation `Showcase_mech` walkthrough.
 
 ## Agent skills
@@ -288,7 +291,7 @@ See [`studio/README.md`](studio/README.md), [`skills/pixel-studio/SKILL.md`](ski
 Three agent skills come with the pipeline, in `skills/`:
 
 - **`pixel-studio`** ([`skills/pixel-studio/SKILL.md`](skills/pixel-studio/SKILL.md) and [`JUDGE.md`](skills/pixel-studio/JUDGE.md))
-  drives the local **Pixel Studio** platform (`studio/`) from a brief and directional views to a 3D-solved skeleton,
+  drives the local **Character Platform** (`studio/`) from a brief and directional views to a 3D-solved skeleton,
   segmented part layers, RotSprite angle cels, custom state cels, keyframe motions, effect layers, and `.pas` assemblies,
   reviewed stage by stage by a person on the web page or by a second judge agent (`--as judge`).
 - **`pixel-rig-keyframes`** ([`skills/pixel-rig-keyframes/SKILL.md`](skills/pixel-rig-keyframes/SKILL.md)) turns one
@@ -359,13 +362,14 @@ scripts/comfy_client.py        the HTTP helper krea.py uses
 scripts/pixel_snap.py          background removal and grid snapping
 scripts/start_comfy.sh         start ComfyUI (memory-capped, localhost only); start_comfy.ps1 for Windows
 scripts/trailer_cast.sh        the trailer cast's prompts and seeds
+scripts/site_nav.py            writes the showcase site's shared tab bar (tools, showcases, Asset Store link) into every page
 workflows/krea2_pixel_api.json the API workflow krea.py queues
-studio/                        the local Pixel Studio web server, desk CLI, 3D skeleton solver, cel builder, checks, and StudioBridge
+studio/                        the local Character Platform: web server, desk CLI, 3D skeleton solver, cel builder, checks, and StudioBridge
 skills/                        the three agent skills (pixel-studio, pixel-scene, pixel-rig-keyframes)
 examples/                      three trailer cast designs + examples/showcase_mech (5 directional views and 15-animation brief)
 scenes/                        Ashen Peak and The Drowned Shrine: source, designs, .pas files
 unity/PasBuilder/              the headless .pas builder the scenes' export scripts drive
-docs/                          the showcase site (Pipeline, Pixel Studio, Pan-Demonium, Pixel Art Studio, Paper Dolls, Office Chase, Ashen Peak, Drowned Shrine)
+docs/                          the showcase site (home; tools: Pixel Art Studio, Character Platform; showcases: Paper Dolls, PAN-DEMONIUM, Office Chase, Ashen Peak, Drowned Shrine)
 ```
 
 [asset-store]: https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748

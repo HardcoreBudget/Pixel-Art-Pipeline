@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixel Studio Platform &amp; Showcase_mech</title>
-<meta name="description" content="The local Pixel Studio platform and the pixel-studio skill: stage-by-stage character rigging, segmentation, angle cels, motions, and judge review inside Pixel Art Studio.">
+<title>Character Platform &amp; Showcase_mech</title>
+<meta name="description" content="The local Character Platform and the pixel-studio skill: stage-by-stage character rigging, segmentation, angle cels, motions, and judge review inside Pixel Art Studio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap">
@@ -57,23 +57,30 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.85re
 <body>
 <a class="site-skip" href="#content">Skip to content</a>
 <nav class="site-tabs" aria-label="Site">
-  <ul>
-    <li><a href="../index.html">Pipeline</a></li>
-    <li><a href="../studio/index.html" aria-current="page">Pixel Studio</a></li>
-    <li><a href="../pan-demonium/index.html">Pan-Demonium</a></li>
-    <li><a href="../pixel-art-studio/index.html">Pixel Art Studio</a></li>
-    <li><a href="../paper-dolls/index.html">Paper Dolls</a></li>
-    <li><a href="../office-chase/index.html">Office Chase</a></li>
-    <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
-    <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
-  </ul>
+  <div class="site-tabs-in">
+    <a class="site-brand" href="../index.html">Pixel-Art-Pipeline</a>
+    <ul class="site-group" aria-label="Tools">
+      <li class="site-group-label" aria-hidden="true">Tools</li>
+      <li><a href="../pixel-art-studio/index.html">Pixel Art Studio</a></li>
+      <li><a href="../studio/index.html" aria-current="page">Character Platform</a></li>
+    </ul>
+    <ul class="site-group" aria-label="Showcases">
+      <li class="site-group-label" aria-hidden="true">Showcases</li>
+      <li><a href="../paper-dolls/index.html">Paper Dolls</a></li>
+      <li><a href="../pan-demonium/index.html">PAN-DEMONIUM</a></li>
+      <li><a href="../office-chase/index.html">Office Chase</a></li>
+      <li><a href="../ashen-peak/index.html">Ashen Peak</a></li>
+      <li><a href="../drowned-shrine/index.html">Drowned Shrine</a></li>
+    </ul>
+    <a class="site-buy" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Get Pixel Art Studio <span>on the Asset Store</span></a>
+  </div>
 </nav>
 
 <main id="content">
   <header class="stack">
     <span class="eyebrow">Served Platform &middot; Implementer + Judge Loop &middot; 8 Directions &times; 15 Animations</span>
-    <h1>Pixel Studio</h1>
-    <p>The <strong>Pixel Studio</strong> platform (<code>studio/</code>) and the <strong><code>pixel-studio</code></strong>
+    <h1>Character Platform</h1>
+    <p>The <strong>Character Platform</strong> (<code>studio/</code>) and the <strong><code>pixel-studio</code></strong>
       skill (<code>skills/pixel-studio/</code>) pair a local web server and a headless Unity Editor running Pixel Art
       Studio so a human or a pair of agents (an <strong>Implementer</strong> and a <strong>Judge</strong> using
       <code>--as judge</code>) can build and review a multi-direction pixel-art character stage by stage directly inside

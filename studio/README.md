@@ -1,4 +1,4 @@
-# Pixel Studio platform (step 1)
+# Character Platform (step 1)
 
 A person and an agent review the same Pixel Art Studio character together. The `.pas` is the character: areas the
 person marks become plugin marks in it, every edit is a plugin verb, and comment threads live in `review.json` beside it.

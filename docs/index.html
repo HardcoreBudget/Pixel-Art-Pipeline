@@ -82,6 +82,14 @@ pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
 .card .facts { font: 0.76rem/1.4 var(--mono); color: var(--muted); }
 .card .go { font-weight: 700; color: var(--accent-text); }
 
+/* plugin block removed */
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; margin-top: -36px; }
+.part { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 12px; align-content: start; }
+.part.buy { border: 2px solid var(--accent); }
+.part h2 { font-size: 1.4rem; }
+.pipeline { display: grid; gap: 16px; }
+.pipeline > .install, .pipeline > .stack { margin-top: 24px; }
+.install h3, .stack h3#h-how { font-size: 1.15rem; }
 .plugin { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; padding: 20px; display: grid; gap: 12px; }
 footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.88rem; color: var(--muted); display: grid; gap: 8px; }
 @media (max-width: 560px) {
@@ -95,86 +103,88 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.88re
 <body>
 <a class="site-skip" href="#content">Skip to content</a>
 <nav class="site-tabs" aria-label="Site">
-  <ul>
-    <li><a href="index.html" aria-current="page">Pipeline</a></li>
-    <li><a href="studio/index.html">Pixel Studio</a></li>
-    <li><a href="pan-demonium/index.html">Pan-Demonium</a></li>
-    <li><a href="pixel-art-studio/index.html">Pixel Art Studio</a></li>
-    <li><a href="paper-dolls/index.html">Paper Dolls</a></li>
-    <li><a href="office-chase/index.html">Office Chase</a></li>
-    <li><a href="ashen-peak/index.html">Ashen Peak</a></li>
-    <li><a href="drowned-shrine/index.html">Drowned Shrine</a></li>
-  </ul>
+  <div class="site-tabs-in">
+    <a class="site-brand" href="index.html" aria-current="page">Pixel-Art-Pipeline</a>
+    <ul class="site-group" aria-label="Tools">
+      <li class="site-group-label" aria-hidden="true">Tools</li>
+      <li><a href="pixel-art-studio/index.html">Pixel Art Studio</a></li>
+      <li><a href="studio/index.html">Character Platform</a></li>
+    </ul>
+    <ul class="site-group" aria-label="Showcases">
+      <li class="site-group-label" aria-hidden="true">Showcases</li>
+      <li><a href="paper-dolls/index.html">Paper Dolls</a></li>
+      <li><a href="pan-demonium/index.html">PAN-DEMONIUM</a></li>
+      <li><a href="office-chase/index.html">Office Chase</a></li>
+      <li><a href="ashen-peak/index.html">Ashen Peak</a></li>
+      <li><a href="drowned-shrine/index.html">Drowned Shrine</a></li>
+    </ul>
+    <a class="site-buy" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Get Pixel Art Studio <span>on the Asset Store</span></a>
+  </div>
 </nav>
 
 <main id="content">
   <header class="hero">
-    <p class="eyebrow">Krea 2 &middot; ComfyUI &middot; Pixel Studio Platform &middot; Pixel Art Studio for Unity</p>
+    <p class="eyebrow">Pixel art for Unity &middot; from a text prompt to a playable game</p>
     <h1>Pixel-Art-<span>Pipeline</span></h1>
-    <p class="lede">Pixel-art character and prop designs from a text prompt, made locally with Krea 2 Turbo and a pixel-art
-      LoRA in ComfyUI, then rigged, segmented, turned into angle cels, and animated through the local
-      <strong>Pixel Studio</strong> platform inside <strong>Pixel Art Studio</strong> for Unity.</p>
+    <p class="lede">Games, trailers and animated scenes drawn in <strong>Pixel Art Studio</strong>, a pixel-art editor
+      inside Unity, and the free tools that made their characters: designs from a text prompt, then rigged and animated on
+      the <strong>Character Platform</strong>.</p>
     <div class="hero-art">
       <figure><img class="px" src="pan-demonium/media/01_burners_and_oil.png" width="480" height="270" alt="PAN-DEMONIUM: HD-2D kitchen-tool boss brawler"><figcaption>PAN-DEMONIUM (Unity Game Jam 2026)</figcaption></figure>
       <figure><img class="px" src="pixel-art-studio/media/poster.png" width="480" height="270" alt="The Pixel Art Studio trailer's title frame"><figcaption>Pixel Art Studio 3.0 Trailer</figcaption></figure>
       <figure><img class="px" src="ashen-peak/media/key_302.png" width="256" height="144" alt="Ashen Peak: Riku's flaming uppercut lands the K.O."><figcaption>Ashen Peak</figcaption></figure>
     </div>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/HardcoreBudget/Pixel-Art-Pipeline">The repository on GitHub</a>
-      <a class="btn ghost" href="studio/index.html">Explore Pixel Studio</a>
-      <a class="btn ghost" href="#showcases">See the showcases</a>
-    </div>
   </header>
 
-  <section class="install" aria-labelledby="h-install">
-    <h2 id="h-install">Install in one line</h2>
-    <div class="tabs-os">
-      <div class="os"><span class="label">Linux / macOS (macOS untested)</span>
-        <pre><code>curl -fsSL https://raw.githubusercontent.com/HardcoreBudget/Pixel-Art-Pipeline/main/install.sh | bash</code></pre></div>
-      <div class="os"><span class="label">Windows PowerShell (being tested by the maintainer)</span>
-        <pre><code>irm https://raw.githubusercontent.com/HardcoreBudget/Pixel-Art-Pipeline/main/install.ps1 | iex</code></pre></div>
-    </div>
-    <p class="muted">The installer clones ComfyUI and the ComfyUI-GGUF node at tested commits, makes a Python venv, downloads
-      the six model files (about 13 GB) and checks each SHA-256, and asks before installing the three agent skills
-      (<code>pixel-studio</code>, <code>pixel-scene</code>, <code>pixel-rig-keyframes</code>). Read each model's licence
-      before you download it: the Krea 2 Community License allows commercial use only under US$1M annual revenue. Details,
-      requirements and every licence are in the <a href="https://github.com/HardcoreBudget/Pixel-Art-Pipeline#readme">README</a>.</p>
-    <pre><code>python scripts/krea.py "a young farmer with a straw hat, a plaid shirt and a tin watering can" --name farmer --pixel 64</code></pre>
-  </section>
-
-  <section class="stack" aria-labelledby="h-how">
-    <h2 id="h-how">How the Pixel Studio Platform Works</h2>
-    <ol class="steps">
-      <li><div class="art dark"><img class="px" src="studio/media/S_skeleton.png" width="256" height="256" loading="lazy" alt="Showcase_mech 18-joint skeleton in S view"></div>
-        <h3>1. Skeleton</h3><p><code>python3 -m studio.make_character</code> imports the directional views into <code>.pas</code> files and drafts joints; <code>desk solve</code> fits a unified 3D skeleton across all views.</p></li>
-      <li><div class="art dark"><img class="px" src="studio/media/S_segment.png" loading="lazy" alt="Showcase_mech segmented into body parts and chest gear"></div>
-        <h3>2. Segment</h3><p><code>desk split</code> assigns every pixel to a bone part or extra (such as a spinning chest gear) and refines borders with <code>desk paint</code>.</p></li>
-      <li><div class="art dark"><img class="px" src="studio/media/S_cels.png" loading="lazy" alt="Showcase_mech turned and state cels grid"></div>
-        <h3>3. Angle &amp; State Cels</h3><p><code>desk cels</code> grows hidden joint fills and turns each part via RotSprite into <code>&lt;DIR&gt;_cels.pas</code>, alongside custom state cels (<code>desk celstate</code>).</p></li>
-      <li><div class="art dark"><img class="px" src="studio/media/S_overheat.gif" loading="lazy" alt="Showcase_mech overheat animation with steam and falling panel"></div>
-        <h3>4. Assemble &amp; Judge</h3><p><code>desk assemble</code> composites keyframes, state cels, detached parts, and <code>fx</code> layers, runs automated frame checks, and gates on judge approval (<code>desk gate</code>).</p></li>
-    </ol>
+  <section class="parts" aria-label="What is here">
+    <article class="part buy">
+      <p class="eyebrow">Unity plugin &middot; Unity Asset Store</p>
+      <h2>Pixel Art Studio</h2>
+      <p>The editor every showcase was made in: layers, palettes and ramps, animation and tags, tiles, rigs, paper
+        dolls and HD-2D, inside the Unity Editor, with a scripting surface that agents drive.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Get it on the Asset Store</a>
+        <a class="btn ghost" href="pixel-art-studio/index.html">Plugin page and trailers</a>
+      </div>
+    </article>
+    <article class="part">
+      <p class="eyebrow">Free &middot; open source (MIT)</p>
+      <h2>The pipeline</h2>
+      <p>Character designs from a text prompt with Krea 2 and a pixel-art LoRA in ComfyUI, and the
+        <a href="studio/index.html">Character Platform</a>, where a person or two agents build a character in 8
+        directions, stage by stage, into Pixel Art Studio documents.</p>
+      <div class="cta">
+        <a class="btn ghost" href="#install">Install</a>
+        <a class="btn ghost" href="https://github.com/HardcoreBudget/Pixel-Art-Pipeline">The repository on GitHub</a>
+      </div>
+    </article>
   </section>
 
   <section class="stack" id="showcases" aria-labelledby="h-showcases">
     <h2 id="h-showcases">Showcases</h2>
     <p class="muted">Games, trailers, multi-direction characters, and animated scenes built with this pipeline and Pixel Art Studio for Unity.</p>
     <div class="cards">
+      <a class="card" href="paper-dolls/index.html">
+        <img class="px" src="paper-dolls/media/cover.png" loading="lazy" alt="Paper Dolls: a knight, a gunner, a moth huntress and a dragon in random outfits">
+        <div class="body"><p class="eyebrow">Interactive &middot; new in Pixel Art Studio 3.1</p><h3>Paper Dolls</h3>
+          <p>Four characters in four styles and sizes. Pick one, swap its clothes and weapons, and dye each item; below, how each item was drawn once over an animated parts mask.</p>
+          <span class="facts">4 characters &middot; 123 items &middot; per-item dyes</span><span class="go">Try the paper dolls</span></div>
+      </a>
       <a class="card" href="pan-demonium/index.html">
         <img class="px" src="pan-demonium/media/01_burners_and_oil.png" loading="lazy" alt="PAN-DEMONIUM: HD-2D kitchen-tool boss brawler">
         <div class="body"><p class="eyebrow">Playable HD-2D Game &middot; Unity Game Jam 2026</p><h3>PAN-DEMONIUM</h3>
           <p>A kitchen-tool boss brawler where a broken wall clock decides your luck: 9 playable kitchen-tool bosses, a 5&times;5 bingo draft, a 9-key microwave perk pad, and destructible kitchen hazards.</p>
-          <span class="facts">Playable on itch.io &middot; WebGL / PC / Android &middot; HD-2D</span><span class="go">Open Pan-Demonium</span></div>
+          <span class="facts">Playable on itch.io &middot; WebGL / PC / Android &middot; HD-2D</span><span class="go">Open PAN-DEMONIUM</span></div>
       </a>
       <a class="card" href="studio/index.html">
         <img class="px" src="studio/media/S_glitch.gif" loading="lazy" alt="Showcase_mech 8-direction clockwork robot">
-        <div class="body"><p class="eyebrow">Served Studio Platform &middot; 8 Directions</p><h3>Pixel Studio (`Showcase_mech`)</h3>
+        <div class="body"><p class="eyebrow">Character Platform &middot; 8 directions</p><h3>Clockwork robot</h3>
           <p>A 48 px clockwork robot built and reviewed stage by stage by two agents (Implementer + Judge) across 8 directions and 15 animations (120 assemblies, 567 cels).</p>
-          <span class="facts">8 directions &middot; 15 animations &middot; 120 GIFs &middot; 0 flagged joints</span><span class="go">Open Pixel Studio</span></div>
+          <span class="facts">8 directions &middot; 15 animations &middot; 120 GIFs &middot; 0 flagged joints</span><span class="go">Open the robot</span></div>
       </a>
       <a class="card" href="pixel-art-studio/index.html">
         <img class="px" src="pixel-art-studio/media/scenes/intro-f330.png" loading="lazy" alt="A frame from the trailer's intro">
-        <div class="body"><p class="eyebrow">Trailer breakdown</p><h3>Pixel Art Studio</h3>
+        <div class="body"><p class="eyebrow">Trailer breakdown</p><h3>Pixel Art Studio trailers</h3>
           <p>The plugin's trailers, from 1.x retro stages to 2.0 modular rigs and the new 3.0 HD-2D village and boss fight, built into real <code>.pas</code> documents through the plugin's verbs.</p>
           <span class="facts">130 s &middot; 7,848 frames &middot; HD-2D &middot; 4K masters</span><span class="go">Open the breakdown</span></div>
       </a>
@@ -201,20 +211,44 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.88re
       <a href="https://github.com/HardcoreBudget/Pixel-Art-Pipeline/tree/main/scenes">scenes/</a>.</p>
   </section>
 
-  <section class="plugin" aria-labelledby="h-plugin">
-    <h2 id="h-plugin">Pixel Art Studio for Unity</h2>
-    <p>The layering, rigging and animation happen in Pixel Art Studio, a pixel-art editor inside the Unity Editor: layers,
-      indexed palettes and ramps, animation and tags, tiles, rigs and poses, and a scripting surface that agents drive.
-      Its user manual ships inside the package
-      (<code>Assets/PixelArtStudio/Documentation/PixelArtStudio-Manual.pdf</code>), and chapter 25, "Designs from a
-      prompt", walks through this pipeline.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://assetstore.unity.com/packages/tools/painting/pixel-art-studio-415748">Pixel Art Studio on the Unity Asset Store</a>
+  <section class="pipeline" id="install" aria-labelledby="h-pipeline">
+    <p class="eyebrow">Free &middot; open source</p>
+    <h2 id="h-pipeline">The pipeline</h2>
+    <p class="muted">Designs from a prompt and the Character Platform run on your own machine. Pixel Art Studio is needed
+      for the layering, rigging and animation; its manual's chapter 25, "Designs from a prompt", walks through this
+      pipeline.</p>
+  <section class="install" aria-labelledby="h-install">
+    <h3 id="h-install">Install in one line</h3>
+    <div class="tabs-os">
+      <div class="os"><span class="label">Linux / macOS (macOS untested)</span>
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/HardcoreBudget/Pixel-Art-Pipeline/main/install.sh | bash</code></pre></div>
+      <div class="os"><span class="label">Windows PowerShell (being tested by the maintainer)</span>
+        <pre><code>irm https://raw.githubusercontent.com/HardcoreBudget/Pixel-Art-Pipeline/main/install.ps1 | iex</code></pre></div>
     </div>
+    <p class="muted">The installer clones ComfyUI and the ComfyUI-GGUF node at tested commits, makes a Python venv, downloads
+      the six model files (about 13 GB) and checks each SHA-256, and asks before installing the three agent skills
+      (<code>pixel-studio</code>, <code>pixel-scene</code>, <code>pixel-rig-keyframes</code>). Read each model's licence
+      before you download it: the Krea 2 Community License allows commercial use only under US$1M annual revenue. Details,
+      requirements and every licence are in the <a href="https://github.com/HardcoreBudget/Pixel-Art-Pipeline#readme">README</a>.</p>
+    <pre><code>python scripts/krea.py "a young farmer with a straw hat, a plaid shirt and a tin watering can" --name farmer --pixel 64</code></pre>
+  </section>
+  <section class="stack" aria-labelledby="h-how">
+    <h3 id="h-how">How the Character Platform works</h3>
+    <ol class="steps">
+      <li><div class="art dark"><img class="px" src="studio/media/S_skeleton.png" width="256" height="256" loading="lazy" alt="Showcase_mech 18-joint skeleton in S view"></div>
+        <h3>1. Skeleton</h3><p><code>python3 -m studio.make_character</code> imports the directional views into <code>.pas</code> files and drafts joints; <code>desk solve</code> fits a unified 3D skeleton across all views.</p></li>
+      <li><div class="art dark"><img class="px" src="studio/media/S_segment.png" loading="lazy" alt="Showcase_mech segmented into body parts and chest gear"></div>
+        <h3>2. Segment</h3><p><code>desk split</code> assigns every pixel to a bone part or extra (such as a spinning chest gear) and refines borders with <code>desk paint</code>.</p></li>
+      <li><div class="art dark"><img class="px" src="studio/media/S_cels.png" loading="lazy" alt="Showcase_mech turned and state cels grid"></div>
+        <h3>3. Angle &amp; State Cels</h3><p><code>desk cels</code> grows hidden joint fills and turns each part via RotSprite into <code>&lt;DIR&gt;_cels.pas</code>, alongside custom state cels (<code>desk celstate</code>).</p></li>
+      <li><div class="art dark"><img class="px" src="studio/media/S_overheat.gif" loading="lazy" alt="Showcase_mech overheat animation with steam and falling panel"></div>
+        <h3>4. Assemble &amp; Judge</h3><p><code>desk assemble</code> composites keyframes, state cels, detached parts, and <code>fx</code> layers, runs automated frame checks, and gates on judge approval (<code>desk gate</code>).</p></li>
+    </ol>
+  </section>
   </section>
 
   <section class="stack" aria-labelledby="h-watch">
-    <h2 id="h-watch">Watch on YouTube</h2>
+    <h2 id="h-watch">Trailers on YouTube</h2>
     <p class="muted">The pages play small copies. The full-size videos are on YouTube.</p>
     <div class="cta">
       <a class="btn primary" href="https://youtu.be/aBeEblpDx5o">The 3.0 trailer, in 4K</a>
